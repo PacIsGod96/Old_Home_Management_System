@@ -145,3 +145,8 @@ th {
     display: flex;
     justify-content: space-between;
 }
+
+/* Check Box */
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}

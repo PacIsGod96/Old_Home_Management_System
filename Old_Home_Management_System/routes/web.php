@@ -17,3 +17,7 @@ Route::get('/login', function () {
 Route::get('/additional_patient_info', function() {
     return view('layouts.additional_patient_info');
 }); //->middleware('access:6');
+
+Route::get('/caregiver', function () {
+    return view('layouts.caregiverPage');
+});
