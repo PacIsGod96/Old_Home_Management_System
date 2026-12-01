@@ -25,3 +25,7 @@ Route::get('/caregiver', function () {
 Route::get('/doctors_appointment', function() {
     return view('layouts.doctors_appointment');
 }); //->middleware('access:6');
+
+Route::get('/role_assignment', function() {
+    return view('layouts.role_assignment');
+}); //->middleware('access:7');

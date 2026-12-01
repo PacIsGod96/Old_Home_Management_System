@@ -1,6 +1,6 @@
 @extends('layouts.header_footer')
 
-@section('title', 'Doctor')
+@section('title', 'Doctors Appointment')
 
 @section('content')
 <div class="card">
