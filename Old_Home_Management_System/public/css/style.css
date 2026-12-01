@@ -139,3 +139,9 @@ th {
     border-radius: 4px;
     font-size: 0.8rem;
 }
+
+/*additional patient info */
+#patientID_name {
+    display: flex;
+    justify-content: space-between;
+}
