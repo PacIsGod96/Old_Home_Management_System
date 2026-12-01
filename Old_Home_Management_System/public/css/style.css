@@ -144,3 +144,14 @@ th {
 input[type="checkbox"] {
     accent-color: var(--accent);
 }
+
+/* Roster */
+.roster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.roster-grid .form-group {
+    margin-bottom: 0;
+}

@@ -17,3 +17,9 @@ Route::get('/login', function () {
 Route::get('/caregiver', function () {
     return view('layouts.caregiverPage');
 });
+
+
+// Preview
+Route::get('/roster', function () {
+    return view('layouts.Roster');
+});
