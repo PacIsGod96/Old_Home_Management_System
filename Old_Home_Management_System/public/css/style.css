@@ -140,6 +140,12 @@ th {
     font-size: 0.8rem;
 }
 
+/*additional patient info */
+#patientID_name {
+    display: flex;
+    justify-content: space-between;
+}
+
 /* Check Box */
 input[type="checkbox"] {
     accent-color: var(--accent);
