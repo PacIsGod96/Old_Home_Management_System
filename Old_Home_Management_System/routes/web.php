@@ -21,3 +21,7 @@ Route::get('/additional_patient_info', function() {
 Route::get('/caregiver', function () {
     return view('layouts.caregiverPage');
 });
+
+Route::get('/doctors_appointment', function() {
+    return view('layouts.doctors_appointment');
+}); //->middleware('access:6');
