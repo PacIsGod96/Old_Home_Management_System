@@ -32,4 +32,8 @@ Route::get('/role_assignment', function() {
 
 Route::get('/registration_approval', function() {
     return view('layouts.registration_approval');
-}); //->middleware('access:6);
+}); //->middleware('access:6');
+
+Route::get('/payment', function() {
+    return view('layouts.payment');
+}); //->middleware('access:7');

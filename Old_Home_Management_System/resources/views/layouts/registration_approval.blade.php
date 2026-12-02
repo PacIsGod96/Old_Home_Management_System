@@ -17,20 +17,7 @@
                 </tr>
             </thead>
             <tbody id="registrationList">
-                <tr>
-                    <td>
-                        <input type="text" name="name" readonly>
-                    </td>
-                    <td>
-                        <input type="text" name="role" readonly>
-                    </td>
-                    <td>
-                        <input type="checkbox" name="approve" value="1">
-                    </td>
-                    <td>
-                        <input type="checkbox" name="deny" value="1">
-                    </td>
-                </tr>
+                
             </tbody>
         </table>
         <button type="button" id="submitDecision" class="btn" style="margin: 10px 0 0 0">Submit Decisions</button>
