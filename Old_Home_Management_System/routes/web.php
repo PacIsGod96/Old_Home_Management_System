@@ -32,6 +32,17 @@ Route::get('/role_assignment', function() {
 
 Route::get('/registration_approval', function() {
     return view('layouts.registration_approval');
+}); //->middleware('access:6);
+Route::get('/doctors_home', function() {
+    return view('layouts.doctors_home');
+}); //->middleware('access:6');
+
+Route::get('/patients', function() {
+    return view('layouts.patients');
+}); //->middleware('access:6');
+
+Route::get('/patient_of_doctor', function() {
+    return view('layouts.patient_of_doctor');
 }); //->middleware('access:6');
 
 Route::get('/payment', function() {
