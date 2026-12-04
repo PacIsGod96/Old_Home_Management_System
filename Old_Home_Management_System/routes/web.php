@@ -48,3 +48,7 @@ Route::get('/patient_of_doctor', function() {
 Route::get('/payment', function() {
     return view('layouts.payment');
 }); //->middleware('access:7');
+
+Route::get('/new_roster', function() {
+    return view('layouts.new_roster');
+}); //->middleware('access:6');
