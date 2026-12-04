@@ -52,3 +52,7 @@ Route::get('/payment', function() {
 Route::get('/new_roster', function() {
     return view('layouts.new_roster');
 }); //->middleware('access:6');
+
+Route::get('/employees', function() {
+    return view('layouts.employees');
+}); //->middleware('access:6');

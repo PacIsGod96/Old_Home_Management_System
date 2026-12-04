@@ -151,13 +151,14 @@ input[type="checkbox"] {
     accent-color: var(--accent);
 }
 
-/*Registration Approval */
-#registrationApprovalTable input[type="checkbox"] {
+/*Registration Approval, employees */
+#registrationApprovalTable, #employeesInfoTable input[type="checkbox"] {
     width: auto;
     display: block;
     margin: auto;
 }
 
-#registrationApprovalTable input[type="text"] {
+#registrationApprovalTable, #employeesInfoTable input[type="text"] {
     width: 100%;
 }
+
