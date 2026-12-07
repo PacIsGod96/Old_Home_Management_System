@@ -50,17 +50,17 @@
         <div id="patient-fields" style="display: none;">
             <div class="form-group">
                 <label for="family_code">Family Code</label>
-                <input type="text" id="family_code" name="family_code" value="family_code">
+                <input type="text" id="family_code" name="family_code" value="">
             </div>
 
             <div class="form-group">
                 <label for="emergency_contact">Emergency Contact</label>
-                <input type="tel" id="emergency_contact" name="emergency_contact" value="emergency_contact">
+                <input type="tel" id="emergency_contact" name="emergency_contact" value="">
             </div>
 
             <div class="form-group">
                 <label for="emergency_contact_relation">Relation of Emergency Contact</label>
-                <input type="text" id="emergency_contact_relation" name="emergency_contact_relation" value="emergency_contact_relation">
+                <input type="text" id="emergency_contact_relation" name="emergency_contact_relation" value="">
             </div>
         </div>
 

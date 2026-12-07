@@ -22,6 +22,10 @@ Route::get('/caregiver', function () {
     return view('layouts.caregiverPage');
 });
 
+// Preview
+Route::get('/roster', function () {
+    return view('layouts.Roster');
+});
 Route::get('/doctors_appointment', function() {
     return view('layouts.doctors_appointment');
 }); //->middleware('access:6');
