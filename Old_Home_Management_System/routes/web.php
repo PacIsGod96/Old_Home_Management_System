@@ -56,3 +56,11 @@ Route::get('/new_roster', function() {
 Route::get('/employees', function() {
     return view('layouts.employees');
 }); //->middleware('access:6');
+
+Route::get('/patients', function() {
+    return view('layouts.patients');
+}); //->middleware('access:6');
+
+Route::get('/familymember_home', function() {
+    return view('layouts.familymember_home');
+}); //->middleware('access:6');
