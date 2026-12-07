@@ -57,6 +57,14 @@ Route::get('/employees', function() {
     return view('layouts.employees');
 }); //->middleware('access:6');
 
+Route::get('/patients', function() {
+    return view('layouts.patients');
+}); //->middleware('access:6');
+
+Route::get('/familymember_home', function() {
+    return view('layouts.familymember_home');
+}); //->middleware('access:6');
+
 Route::get('/admins_report', function() {
     return view('layouts.admins_report');
 }); //->middleware('access:6')
