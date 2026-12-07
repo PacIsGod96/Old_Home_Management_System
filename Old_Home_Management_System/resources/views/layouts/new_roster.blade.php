@@ -3,7 +3,7 @@
 @section('title', 'New Roster')
 
 @section('content')
-<div class="class">
+<div class="card">
     <h2>New Roster</h2>
     <form action="/new_roster" method="POST" id="newRosterForm">
         @csrf
