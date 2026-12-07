@@ -26,3 +26,49 @@ Route::get('/caregiver', function () {
 Route::get('/roster', function () {
     return view('layouts.Roster');
 });
+Route::get('/doctors_appointment', function() {
+    return view('layouts.doctors_appointment');
+}); //->middleware('access:6');
+
+Route::get('/role_assignment', function() {
+    return view('layouts.role_assignment');
+}); //->middleware('access:7');
+
+Route::get('/registration_approval', function() {
+    return view('layouts.registration_approval');
+}); //->middleware('access:6);
+Route::get('/doctors_home', function() {
+    return view('layouts.doctors_home');
+}); //->middleware('access:6');
+
+Route::get('/patients', function() {
+    return view('layouts.patients');
+}); //->middleware('access:6');
+
+Route::get('/patient_of_doctor', function() {
+    return view('layouts.patient_of_doctor');
+}); //->middleware('access:6');
+
+Route::get('/payment', function() {
+    return view('layouts.payment');
+}); //->middleware('access:7');
+
+Route::get('/new_roster', function() {
+    return view('layouts.new_roster');
+}); //->middleware('access:6');
+
+Route::get('/employees', function() {
+    return view('layouts.employees');
+}); //->middleware('access:6');
+
+Route::get('/patients', function() {
+    return view('layouts.patients');
+}); //->middleware('access:6');
+
+Route::get('/familymember_home', function() {
+    return view('layouts.familymember_home');
+}); //->middleware('access:6');
+
+Route::get('/admins_report', function() {
+    return view('layouts.admins_report');
+}); //->middleware('access:6')
