@@ -21,12 +21,8 @@ Route::get('/additional_patient_info', function() {
 Route::get('/caregiver', function () {
     return view('layouts.caregiverPage');
 });
-<<<<<<< HEAD
-
 
 // Preview
 Route::get('/roster', function () {
     return view('layouts.Roster');
 });
-=======
->>>>>>> c5ca0e324a0685cb581fe839681e311f6c42ac4b
