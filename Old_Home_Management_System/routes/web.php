@@ -56,3 +56,7 @@ Route::get('/new_roster', function() {
 Route::get('/employees', function() {
     return view('layouts.employees');
 }); //->middleware('access:6');
+
+Route::get('/admins_report', function() {
+    return view('layouts.admins_report');
+}); //->middleware('access:6')
