@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\RegistrationApprovalController;
 
 Route::get('/', function () {
     return view('home');
@@ -38,9 +39,16 @@ Route::get('/role_assignment', [RoleController::class, 'index']);
 Route::post('/role_assignment', [RoleController::class, 'store']); 
     //->middleware('access:7');
 
-Route::get('/registration_approval', function() {
-    return view('layouts.registration_approval');
-}); //->middleware('access:6);
+//Registration Approval
+Route::get('/registration_approval', [RegistrationApprovalController::class, 'index']); 
+    //->middleware('access:6);
+
+Route::get('/pending_registrations', [RegistrationApprovalController::class, 'pendingRegistrations']);
+    //->middleware('access:6');
+
+Route::post('registration_approval', [RegistrationApprovalController::class, 'store']);
+    //->middleware('access:6');
+
 Route::get('/doctors_home', function() {
     return view('layouts.doctors_home');
 }); //->middleware('access:6');
