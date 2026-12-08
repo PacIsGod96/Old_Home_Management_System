@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RoleController;
 
 Route::get('/', function () {
     return view('home');
@@ -30,9 +31,12 @@ Route::get('/doctors_appointment', function() {
     return view('layouts.doctors_appointment');
 }); //->middleware('access:6');
 
-Route::get('/role_assignment', function() {
-    return view('layouts.role_assignment');
-}); //->middleware('access:7');
+//Roll Assignment
+Route::get('/role_assignment', [RoleController::class, 'index']);
+    //->middleware('access:7');
+
+Route::post('/role_assignment', [RoleController::class, 'store']); 
+    //->middleware('access:7');
 
 Route::get('/registration_approval', function() {
     return view('layouts.registration_approval');

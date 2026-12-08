@@ -13,7 +13,7 @@
         </div>
         <div id="accessLevelDiv" class="form-group">
             <label for="access_level">Access Level</label>
-            <input type="text" id="access_level" name="access_level" required>
+            <input type="number" id="access_level" name="access_level" min="1" max="7" required>
         </div>
         <button type="button" id="createRole" class="btn">Create Role</button>
     </form>
@@ -42,7 +42,7 @@
             },
             body: JSON.stringify({
                 RoleName: role,
-                accessLevel: level
+                AccessLevel: level
             })
         })
         .then(response => {
