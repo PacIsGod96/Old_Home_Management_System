@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RegistrationApprovalController;
+use App\Http\Controllers\AdditionalPatientInfoController;
 
 Route::get('/', function () {
     return view('home');
@@ -16,9 +17,12 @@ Route::get('/login', function () {
     return view('layouts.login');
 });
 
-Route::get('/additional_patient_info', function() {
-    return view('layouts.additional_patient_info');
-}); //->middleware('access:6');
+//Additional Patient Information
+Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 'index']);
+    //->middleware('access:6');
+
+Route::get('/patients/{patientID}', [AdditionalPatientInfoController::class, 'findPatient']);
+    //->middleware('access:6');
 
 Route::get('/caregiver', function () {
     return view('layouts.caregiverPage');
@@ -28,6 +32,7 @@ Route::get('/caregiver', function () {
 Route::get('/roster', function () {
     return view('layouts.Roster');
 });
+
 Route::get('/doctors_appointment', function() {
     return view('layouts.doctors_appointment');
 }); //->middleware('access:6');

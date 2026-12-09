@@ -5,7 +5,7 @@
 @section('content')
 <div class="card">
     <h2>Additional Patient Information</h2>
-    <form action="/additional_patient_info" id="patentForm" method="GET">
+    <form action="/additional_patient_info" id="patientForm" method="GET">
         @csrf
         <div id="patientID_name">
             <div class="form-group">
@@ -24,8 +24,8 @@
                 <input type="text" id="patient_group" name="patient_group" readonly>
             </div>
             <div class="form-group">
-                <label for="patient_addmission_date">Patient Addmission Date</label>
-                <input type="text" id="patient_addmission_date" name="patient_addmission_date" readonly>
+                <label for="patient_admission_date">Patient Addmission Date</label>
+                <input type="text" id="patient_admission_date" name="patient_addmission_date" readonly>
             </div>
         </div>
 
@@ -38,7 +38,7 @@
     const patientID = document.getElementById("patientID");
     const patientName = document.getElementById("patient_name");
     const patientGroup = document.getElementById("patient_group");
-    const admissionDate = document.getElementById("patient_addmission_date");
+    const admissionDate = document.getElementById("patient_admission_date");
     const additionalInfo = document.querySelectorAll(".additional_info");
     const errorMessage = document.getElementById("errorMessage");
 
@@ -56,29 +56,35 @@
 
         errorMessage.style.display = "none";
 
-        fetch(`/patients/${id}`, {
+        patientName.value = "";
+        patientGroup.value = "";
+        admissionDate.value = "";
+
+        fetch(`/patients/${encodeURIComponent(id)}`, {
             headers: {
                 "Accept": "application/json"
             }
         })
-        .then(response.ok) {
-            throw new Error("Patient ID not found.");
-        }
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Patient ID not found.")
+            }
 
-        return response.json();
-    })
-    .then(patient => {
-        patientName.value = patient.name;
-        patientGroup.value = patient.group;
-        admissionDate.value = patient.admission_date;
+            return response.json();
+        })
+        .then(patient => {
+            patientName.value = patient.name;
+            patientGroup.value = patient.group;
+            admissionDate.value = patient.admission_date;
 
-        additionalInfo.forEach(function(element) {
-            element.style.display = "block";
+            additionalInfo.forEach(function(element) {
+                element.style.display = "block";
+            });
+        })
+        .catch(error => {
+            errorMessage.textContent = error.message;
+            errorMessage.style.display = "block";
         });
-    })
-    .catch(error => {
-        errorMessage.textContent = error.message;
-        errorMessage.style.display = "block";
-    })
+    });
 </script>
 @endsection
