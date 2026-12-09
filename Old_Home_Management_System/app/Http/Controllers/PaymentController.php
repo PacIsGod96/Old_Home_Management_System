@@ -13,11 +13,13 @@ use Carbon\Carbon;
 
 class PaymentController extends Controller
 {
+    //Display Payment Page
     public function index() 
     {
         return view('layouts.payment');
     }
 
+    //Retrieve patient's current balance
     public function getPatientBalance(int $id)
     {
         $patient = Patient::with('patientBalance')->find($id);
@@ -33,6 +35,7 @@ class PaymentController extends Controller
         ]);
     }
 
+    //Calculate new charges without saving them
     public function updateBilling(Request $request) 
     {
         $validated = $request->validate([
@@ -64,6 +67,7 @@ class PaymentController extends Controller
         ]);
     }
 
+    //Confirm and save the new charges
     public function submitBilling(Request $request)
     {
         $validated = $request->validate([
@@ -119,6 +123,7 @@ class PaymentController extends Controller
         ]);
     }
 
+    //Calculate all billing charges
     private function calculateCharges(int $patientID, Carbon $lastUpdated, Carbon $today)
     {
         $days = max(
