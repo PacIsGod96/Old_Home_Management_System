@@ -14,12 +14,12 @@
         <button type="button" class="btn" id="enterDate">Enter Date</button>
         <div class="form-group" id="newRosterContent" style="display: none">
             <label for="supervisor">Supervisor</label>
-            <select name="supervisor" id="supervisor">
+            <select name="supervisor" id="supervisor" required>
                 <option value="">Select a Supervisor</option>
             </select>
 
             <label for="doctor">Doctor</label>
-            <select name="doctor" id="doctor">
+            <select name="doctor" id="doctor" required>
                 <option value="">Select a doctor</option>
             </select>
 
@@ -42,7 +42,7 @@
             <select name="caregiver4" id="caregiver4" required>
                 <option value="">Select a Caregiver</option>
             </select>
-            <button type="button" class="btn">Submit Roster</button>
+            <button type="button" class="btn" id="submitRoster">Submit Roster</button>
         </div>
     </form>
 </div>
@@ -61,6 +61,8 @@
 
     document.getElementById("enterDate").addEventListener("click", function() {
         const date = dateInput.value;
+
+        rosterContent.style.display = "none";
 
         if (!date) {
             alert("Please select a date.");
@@ -147,10 +149,10 @@
             select.appendChild(placeholder);
 
             availableCaregivers.forEach(caregiver => {
-                if (!selectedByOthers.has(string(caregiver.id))) {
+                if (!selectedByOthers.has(String(caregiver.id))) {
                     const option = document.createElement("option");
 
-                    option.value = caregiver.id;
+                    option.value = String(caregiver.id);
                     option.textContent = caregiver.name;
 
                     select.appendChild(option);
@@ -169,6 +171,13 @@
 
     dateInput.addEventListener("change", function() {
         rosterContent.style.display = "none";
+
+        availableCaregivers = [];
+
+        caregiverSelectIds.forEach(id => {
+            document.getElementById(id).innerHTML = 
+                '<option value="">Select a Caregiver</option>';
+        });
     });
 </script>
 @endsection

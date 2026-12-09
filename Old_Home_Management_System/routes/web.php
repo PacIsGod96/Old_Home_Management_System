@@ -5,6 +5,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\AdditionalPatientInfoController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\NewRosterController;
 
 Route::get('/', function () {
     return view('home');
@@ -80,9 +81,15 @@ Route::post('/payment/update-billing', [PaymentController::class, 'updateBilling
 Route::post('/payment/submit-billing', [PaymentController::class, 'submitBilling']);
     //->middleware('access:7');
 
-Route::get('/new_roster', function() {
-    return view('layouts.new_roster');
-}); //->middleware('access:6');
+//New Roster
+Route::get('/new_roster', [NewRosterController::class, 'index']); 
+    //->middleware('access:6');
+
+Route::get('/new_roster/available-employees', [NewRosterController::class, 'getAvailableEmployees']);
+    //->middleware('access:6');
+
+Route::post('/new_roster', [NewRosterController::class, 'store']);
+    //->middleware('access:6');
 
 Route::get('/employees', function() {
     return view('layouts.employees');
