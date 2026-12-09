@@ -17,6 +17,7 @@ return new class extends Migration
 
             //Regular Columns
             $table->date('AppointmentDate');
+            $table->string('AppointmentStatus')->default('Scheduled');
 
             //Foreign Key
             $table->unsignedInteger('PatientID');

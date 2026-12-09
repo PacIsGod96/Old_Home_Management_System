@@ -46,4 +46,12 @@ class Patient extends Model
     public function payments() {
         return $this->hasMany(Payment::class, 'PatientID', 'PatientID');
     }
+
+    public function medications() {
+        return $this->hasMany(
+            PatientMediation::class,
+            'PatientID',
+            'PatientID'
+        );
+    }
 }

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\AdditionalPatientInfoController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return view('home');
@@ -66,9 +67,18 @@ Route::get('/patient_of_doctor', function() {
     return view('layouts.patient_of_doctor');
 }); //->middleware('access:6');
 
-Route::get('/payment', function() {
-    return view('layouts.payment');
-}); //->middleware('access:7');
+//Payment
+Route::get('/payment', [PaymentController::class, 'index']); 
+    //->middleware('access:7');
+
+Route::get('/payment/patient/{id}', [PaymentController::class, 'getPatientBalance']);
+    //->middleware('access:7');
+
+Route::post('/payment/update-billing', [PaymentController::class, 'updateBilling']);
+    //->middleware('access:7');
+
+Route::post('/payment/submit-billing', [PaymentController::class, 'submitBilling']);
+    //->middleware('access:7');
 
 Route::get('/new_roster', function() {
     return view('layouts.new_roster');
