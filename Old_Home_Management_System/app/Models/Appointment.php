@@ -16,7 +16,8 @@ class Appointment extends Model
     protected $fillable = [
         'PatientID',
         'DoctorID',
-        'AppointmentDate'
+        'AppointmentDate',
+        'AppointmentStatus'
     ];
 
     public function patient()
