@@ -26,6 +26,6 @@ class Approval extends Model
 
     public function approver()
     {
-        return $this->belongsTo(User::class, 'ApprovedBy', 'RoleID');
+        return $this->belongsTo(User::class, 'ApprovedBy', 'UserID');
     }
 }

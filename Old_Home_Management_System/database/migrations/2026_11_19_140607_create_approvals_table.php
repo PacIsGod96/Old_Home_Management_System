@@ -16,12 +16,12 @@ return new class extends Migration
             $table->increments('ApprovalID');
 
             //Regular Columns
-            $table->date('ApproveDate');
-            $table->boolean('IsApproved')->default(false);
+            $table->date('ApproveDate')->nullable();
+            $table->boolean('IsApproved')->nullable()->default(null);
 
             //Foriegn Key
             $table->unsignedInteger('UserID');
-            $table->unsignedInteger('ApprovedBy');
+            $table->unsignedInteger('ApprovedBy')->nullable();
             
             $table->foreign('UserID')
                   ->references('UserID')

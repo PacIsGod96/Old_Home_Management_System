@@ -61,11 +61,11 @@
         });
     });
 
-    document.getElementById("submitDecisions").addEventListeners("click", function() {
+    document.getElementById("submitDecision").addEventListener("click", function() {
         const rows = registrationList.querySelectorAll("tr");
-        const decisons = [];
+        const decisions = [];
 
-        rows.forEach(function(row) {
+        for (const row of rows) {
             const approve = row.querySelector(".approve").checked;
             const deny = row.querySelector(".deny").checked;
 
@@ -75,14 +75,14 @@
             }
 
             if (approve || deny) {
-                decisons.push({
+                decisions.push({
                     id: row.dataset.id,
                     approved: approve
                 });
             }
         });
 
-        if (decisons.length === 0) {
+        if (decisions.length === 0) {
             alert("Please select at least one decisions.");
             return;
         }
@@ -94,8 +94,8 @@
                 "Accept": "application/json",
                 "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
             },
-            body: JSON.stringfy({
-                decisons: decisions
+            body: JSON.stringify({
+                decisions: decisions
             })
         })
         .then(response => {

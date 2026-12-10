@@ -11,6 +11,7 @@
                 <label for="patientID">Patient ID</label>
                 <input type="text" id="patientID" name="patientID" required>
             </div>
+            <input type="hidden" id="billingDate">
             <button type="button" id="findPatient" class="btn">Find patient</button>
             <div class="totalDueDiv" id="totalDueDiv" style="display: none">
                 <div class="form-group">
@@ -24,7 +25,7 @@
                     <label for="newCharges">New Charges</label>
                     <input type="text" id="newCharges" name="newCharges" readonly>
                 </div>
-                <button type="button" id="newPaymentBtn" class="btn">Submit Payment</button>
+                <button type="button" id="newPaymentBtn" class="btn">Finalize New Amount</button>
             </div>
         </form>
     </div>
@@ -35,6 +36,9 @@
     const totalDueDiv = document.getElementById("totalDueDiv");
     const newPaymentDiv = document.getElementById("newPaymentDiv");
     const newCharges = document.getElementById("newCharges");
+    const billingDate = document.getElementById("billingDate");
+
+    let previewPatientID = "";
 
     function getPatientBalance(id) {
         return fetch(`/payment/patient/${id}`, {
@@ -69,16 +73,28 @@
 
         totalDue.value = "";
         newCharges.value = "";
+        billingDate.value = "";
+        previewPatientID = "";
 
         totalDueDiv.style.display = "none";
         newPaymentDiv.style.display = "none";
 
-        getPatientBalance(id);
+        getPatientBalance(id).catch(error => {
+            alert(error.message);
+        });
     });
 
     document.getElementById("updateBtn").addEventListener("click", function() {
         const id = patientID.value.trim();
-        const previousDue = Number(totalDue.value);
+
+        if (!id || totalDue.value === "") {
+            alert("Please find a patient first.");
+            return;
+        }
+
+        newCharges.value = "";
+        billingDate.value ="";
+        newPaymentDiv.style.display = "none";
 
         fetch("/payment/update-billing", {
             method: "POST",
@@ -86,7 +102,10 @@
                 "Content-Type": "application/json",
                 "Accept": "application/json",
                 "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-            }
+            },
+            body: JSON.stringify({
+                patientID: id
+            })
         })
         .then(response => {
             if (!response.ok) {
@@ -96,19 +115,62 @@
             return response.json();
         })
         .then(result => {
-            return getPatientBalance(id);
-        })
-        .then(newDue =>{
-            const difference = newDue - previousDue;
+            const charges = Number(result.new_charges);
 
-            if (difference > 0) {
-                newCharges.value = difference.toFixed(2);
+            if (charges > 0) {
+                newCharges.value = charges.toFixed(2);
+
+                billingDate.value = result.billing_date;
+
+                previewPatientID = id;
+
                 newPaymentDiv.style.display = "block";
-            } else {
-                newCharges.value = "";
-                newPaymentDiv.style.display ="none";
-                alert("No new charges were added");
+            }else {
+                alert("No new charges were added.");
             }
+        })
+        .catch(error => {
+            alert(error.message);
+        });
+    });
+
+    document.getElementById("newPaymentBtn").addEventListener("click", function() {
+        const id = patientID.value.trim();
+
+        if (!billingDate.value || previewPatientID !== id) {
+            alert("Please calculate the charges again.");
+            return;
+        }
+
+        fetch("/payment/submit-billing", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({
+                patientID: id,
+                billingDate: billingDate.value
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not save the updated balance.");
+            }
+
+            return response.json();
+        })
+        .then(result => {
+            totalDue.value = Number(result.total_due).toFixed(2);
+
+            newCharges.value = "";
+            billingDate.value = "";
+            previewPatientID = "";
+
+            newPaymentDiv.style.display = "none";
+
+            alert("Patient balance successfully updated.");
         })
         .catch(error => {
             alert(error.message);
