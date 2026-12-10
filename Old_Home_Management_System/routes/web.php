@@ -6,6 +6,7 @@ use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\AdditionalPatientInfoController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\NewRosterController;
+use App\Http\Controllers\DoctorsAppointmentController;
 
 Route::get('/', function () {
     return view('home');
@@ -35,9 +36,15 @@ Route::get('/roster', function () {
     return view('layouts.Roster');
 });
 
-Route::get('/doctors_appointment', function() {
-    return view('layouts.doctors_appointment');
-}); //->middleware('access:6');
+//Doctors Appointment
+Route::get('/doctors_appointment', [DoctorsAppointmentController::class, 'index']);
+    //->middleware('access:6');
+
+Route::get('/available-doctors', [DoctorsAppointmentController::class, 'getAvailableDoctors']);
+    //->middleware('access:6');
+
+Route::post('/doctors_appointment', [DoctorsAppointmentController::class, 'store']);
+    //->middleware('access:6');
 
 //Roll Assignment
 Route::get('/role_assignment', [RoleController::class, 'index']);
