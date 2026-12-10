@@ -7,6 +7,7 @@ use App\Http\Controllers\AdditionalPatientInfoController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\NewRosterController;
 use App\Http\Controllers\DoctorsAppointmentController;
+use App\Http\Controllers\AdminsReportController;
 
 Route::get('/', function () {
     return view('home');
@@ -110,6 +111,9 @@ Route::get('/familymember_home', function() {
     return view('layouts.familymember_home');
 }); //->middleware('access:6');
 
-Route::get('/admins_report', function() {
-    return view('layouts.admins_report');
-}); //->middleware('access:6')
+//Admins Report
+Route::get('/admins_report', [AdminsReportController::class, 'index']); 
+    //->middleware('access:6')
+
+Route::get('/admins_report/missed-activity', [AdminsReportController::class, 'getMissedActivity']);
+    //->middleware('access:6')
