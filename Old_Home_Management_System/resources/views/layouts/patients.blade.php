@@ -5,60 +5,110 @@
 @section('content')
 <div class="card">
     <h2>Patients</h2>
-    <p>View and manage registered patients.</p>
 
-    <form action="/patients" method="GET">
-        <div class="form-group">
-            <label for="patientID">Patient ID</label>
-            <input type="text" id="patientID"
-                   name="patientID"
-                   placeholder="Enter Patient ID">
-        </div>
-
-        <button type="submit" class="btn">
-            Find Patient
-        </button>
-
-        <a href="/patients" class="btn-outline">
-            View All Patients
-        </a>
-    </form>
-</div>
-
-<div class="card">
-    <h2>Patient List</h2>
-
-    <table style="width: 100%; text-align: left;">
+    <table id="patientsTable">
         <thead>
             <tr>
-                <th>Patient ID</th>
-                <th>Patient Name</th>
-                <th>Patient Group</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Emergency Contact</th>
+                <th>Emergency Contact Name</th>
                 <th>Admission Date</th>
-                <th>Actions</th>
+            </tr>
+            <tr>
+                <th><input type="text" class="patientSearch" placeholder="Search ID"></th>
+                <th><input type="text" class="patientSearch" placeholder="Search Name"></th>
+                <th><input type="text" class="patientSearch" placeholder="Search Age"></th>
+                <th><input type="text" class="patientSearch" placeholder="Search Contact"></th>
+                <th><input type="text" class="patientSearch" placeholder="Search Contact Name"></th>
+                <th><input type="text" class="patientSearch" placeholder="Search Date"></th>
             </tr>
         </thead>
+        <tbody id="patientsInfo">
 
-        <tbody>
-            @forelse($patients ?? [] as $patient)
-                <tr>
-                    <td>{{ $patient->patientID }}</td>
-                    <td>{{ $patient->patient_name }}</td>
-                    <td>{{ $patient->patient_group }}</td>
-                    <td>{{ $patient->admission_date }}</td>
-                    <td>
-                        <a href="/additional_patient_info?patientID={{ $patient->patientID }}"
-                           class="btn">
-                            View Details
-                        </a>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">No patients found.</td>
-                </tr>
-            @endforelse
         </tbody>
     </table>
 </div>
+
+<script>
+    const patientsInfo = document.getElementById("patientsInfo");
+    const patientSearch = document.querySelectorAll(".patientSearch");
+
+    document.addEventListener("DOMContentLoaded", function() {
+        fetch("/patients/patient-list", {
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not retrieve patients.");
+            }
+
+            return response.json();
+        })
+        .then(records => {
+            patientsInfo.innerHTML = "";
+
+            if (records.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 6;
+                cell.textContent = "No patients found.";
+
+                row.appendChild(cell);
+                patientsInfo.appendChild(row);
+            } else {
+                records.forEach(record => {
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        record.patientID,
+                        record.patient_name,
+                        record.age,
+                        record.emergency_contact,
+                        record.emergency_contact_name,
+                        record.admission_date
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value ?? "N/A";
+
+                        row.appendChild(cell);
+                    });
+
+                    patientsInfo.appendChild(row);
+                });
+            }
+        })
+        .catch(error => {
+            alert(error.message);
+        });
+    });
+
+    patientSearch.forEach(input => {
+        input.addEventListener("input", function() {
+            const rows = patientsInfo.querySelectorAll("tr");
+
+            rows.forEach(row => {
+                const cells = row.querySelectorAll("td");
+
+                if (cells.length !== patientSearch.length) {
+                    return;
+                }
+
+                const matches = Array.from(patientSearch).every((search, index) => {
+                    return cells[index].textContent.toLowerCase()
+                        .includes(search.value.toLowerCase());
+                });
+
+                row.style.display = matches ? "" : "none";
+            });
+        });
+    });
+</script>
 @endsection

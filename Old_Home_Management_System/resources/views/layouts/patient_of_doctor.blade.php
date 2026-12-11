@@ -1,73 +1,183 @@
 @extends('layouts.header_footer')
 
-@section('title', 'Patients of Doctor')
+@section('title', 'Patient of Doctor')
 
 @section('content')
 <div class="card">
-    <h2>My Patients</h2>
-    <p>View patients currently assigned to you.</p>
+    <h2>Patient of Doctor</h2>
 
-    <form action="/patients_of_doctor" method="GET">
-        <div class="form-group">
-            <label for="patientID">Patient ID</label>
-            <input type="text" id="patientID"
-                   name="patientID"
-                   placeholder="Enter Patient ID">
-        </div>
+    <table id="prescriptionTable">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Comment</th>
+                <th>Morning Med</th>
+                <th>Afternoon Med</th>
+                <th>Night Med</th>
+            </tr>
+        </thead>
+        <tbody id="prescriptionInfo">
 
-        <button type="submit" class="btn">
-            Find Patient
-        </button>
+        </tbody>
+    </table>
 
-        <a href="/patients_of_doctor" class="btn-outline">
-            View All Assigned Patients
-        </a>
+    <h3>New Prescription</h3>
+
+    <form action="/patients_of_doctor" method="POST" id="prescriptionForm">
+        @csrf
+
+        <input type="hidden" id="patientID" name="patientID"
+               value="{{ request('patientID') }}">
+
+        <table id="newPrescriptionTable">
+            <thead>
+                <tr>
+                    <th>Comment</th>
+                    <th>Morning Med</th>
+                    <th>Afternoon Med</th>
+                    <th>Night Med</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <textarea id="comment" name="comment" required disabled></textarea>
+                    </td>
+                    <td>
+                        <input type="text" id="morning_med" name="morning_med" disabled>
+                    </td>
+                    <td>
+                        <input type="text" id="afternoon_med" name="afternoon_med" disabled>
+                    </td>
+                    <td>
+                        <input type="text" id="night_med" name="night_med" disabled>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p id="appointmentMessage">
+            New prescriptions are only available on the appointment day.
+        </p>
+
+        <button type="button" class="btn" id="okBtn" disabled>Ok</button>
+        <a href="/doctor_home" class="btn-outline">Cancel</a>
     </form>
 </div>
 
-<div class="card">
-    <h2>Assigned Patients</h2>
+<script>
+    const patientID = document.getElementById("patientID");
+    const prescriptionInfo = document.getElementById("prescriptionInfo");
+    const prescriptionForm = document.getElementById("prescriptionForm");
+    const comment = document.getElementById("comment");
+    const morningMed = document.getElementById("morning_med");
+    const afternoonMed = document.getElementById("afternoon_med");
+    const nightMed = document.getElementById("night_med");
+    const appointmentMessage = document.getElementById("appointmentMessage");
+    const okBtn = document.getElementById("okBtn");
 
-    <table style="width: 100%; text-align: left;">
-        <thead>
-            <tr>
-                <th>Patient ID</th>
-                <th>Patient Name</th>
-                <th>Patient Group</th>
-                <th>Admission Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (!patientID.value) {
+            alert("No patient selected.");
+            return;
+        }
 
-        <tbody>
-            @forelse($patients ?? [] as $patient)
-                <tr>
-                    <td>{{ $patient->patientID }}</td>
-                    <td>{{ $patient->patient_name }}</td>
-                    <td>{{ $patient->patient_group }}</td>
-                    <td>{{ $patient->admission_date }}</td>
+        fetch(`/patients_of_doctor/prescriptions?patientID=${encodeURIComponent(patientID.value)}`, {
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not retrieve prescriptions.");
+            }
 
-                    <td>
-                        <a href="/additional_patient_info?patientID={{ $patient->patientID }}"
-                           class="btn">
-                            View Patient
-                        </a>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">
-                        No assigned patients found.
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
+            return response.json();
+        })
+        .then(data => {
+            prescriptionInfo.innerHTML = "";
 
-<div class="card">
-    <a href="/doctor_home" class="btn">
-        Return to Doctor Dashboard
-    </a>
-</div>
+            if (data.prescriptions.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 5;
+                cell.textContent = "No previous prescriptions found.";
+
+                row.appendChild(cell);
+                prescriptionInfo.appendChild(row);
+            } else {
+                data.prescriptions.forEach(record => {
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        record.date,
+                        record.comment,
+                        record.morning_med,
+                        record.afternoon_med,
+                        record.night_med
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value ?? "N/A";
+
+                        row.appendChild(cell);
+                    });
+
+                    prescriptionInfo.appendChild(row);
+                });
+            }
+
+            if (data.canPrescribe === true) {
+                comment.disabled = false;
+                morningMed.disabled = false;
+                afternoonMed.disabled = false;
+                nightMed.disabled = false;
+                okBtn.disabled = false;
+
+                appointmentMessage.style.display = "none";
+            }
+        })
+        .catch(error => {
+            alert(error.message);
+        });
+    });
+
+    okBtn.addEventListener("click", function() {
+        if (!prescriptionForm.reportValidity()) {
+            return;
+        }
+
+        const formData = new FormData(prescriptionForm);
+
+        okBtn.disabled = true;
+
+        fetch("/patients_of_doctor/save-prescription", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not save prescription.");
+            }
+
+            return response.json();
+        })
+        .then(data => {
+            alert("Prescription saved successfully.");
+
+            location.reload();
+        })
+        .catch(error => {
+            alert(error.message);
+
+            okBtn.disabled = false;
+        });
+    });
+</script>
 @endsection
