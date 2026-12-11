@@ -1,112 +1,173 @@
 @extends('layouts.header_footer')
 
-@section('title', 'Family Member Home')
+@section('title', "Family Member's Home")
 
 @section('content')
 <div class="card">
-    <h2>Family Member Dashboard</h2>
+    <h2>Family Member's Home</h2>
 
-    <p>Welcome, {{ session('name', 'Family Member') }}</p>
+    <form action="/family_member_home" method="POST" id="familyMemberForm">
+        @csrf
 
-    <p>Stay informed about your family member's care,
-        appointments, and daily activities.</p>
-</div>
-
-<div style="display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;">
-
-    <div class="card">
-        <h3>Patient Information</h3>
-        <p>View your family member's information.</p>
-
-        <a href="/additional_patient_info" class="btn">
-            View Information
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Daily Care Logs</h3>
-        <p>View daily activities and caregiver updates.</p>
-
-        <a href="/daily_logs" class="btn">
-            View Daily Logs
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Appointments</h3>
-        <p>View your family member's upcoming appointments.</p>
-
-        <a href="/appointments" class="btn">
-            View Appointments
-        </a>
-    </div>
-
-    <div class="card">
-        <h3>Patient Balance</h3>
-        <p>View outstanding balances and payment information.</p>
-
-        <a href="/patient_balance" class="btn">
-            View Balance
-        </a>
-    </div>
-</div>
-
-<div class="card">
-    <h2>My Family Members</h2>
-
-    <table style="width: 100%; text-align: left;">
-        <thead>
-            <tr>
-                <th>Patient ID</th>
-                <th>Patient Name</th>
-                <th>Patient Group</th>
-                <th>Admission Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @forelse($patients ?? [] as $patient)
-                <tr>
-                    <td>{{ $patient->patientID }}</td>
-                    <td>{{ $patient->patient_name }}</td>
-                    <td>{{ $patient->patient_group }}</td>
-                    <td>{{ $patient->admission_date }}</td>
-
-                    <td>
-                        <a href="/additional_patient_info?patientID={{ $patient->patientID }}"
-                           class="btn">
-                            View Details
-                        </a>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="5">No family members found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
-
-<div class="card">
-    <h2>Recent Care Updates</h2>
-
-    @forelse($dailyLogs ?? [] as $log)
-        <div style="margin-bottom: 15px;">
-            <h4>{{ $log->patient_name }}</h4>
-
-            <p>{{ $log->description }}</p>
-
-            <small>{{ $log->created_at }}</small>
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date"
+                   value="{{ date('Y-m-d') }}" required>
         </div>
 
-        <hr>
-    @empty
-        <p>No recent care updates available.</p>
-    @endforelse
+        <div class="form-group">
+            <label for="family_code">Family Code</label>
+            <input type="password" id="family_code" name="family_code" required>
+        </div>
+
+        <div class="form-group">
+            <label for="patientID">Patient ID</label>
+            <input type="text" id="patientID" name="patientID" required>
+        </div>
+
+        <button type="button" class="btn" id="okBtn">Ok</button>
+        <button type="reset" class="btn-outline" id="cancelBtn">Cancel</button>
+
+        <table id="familyActivityTable" style="display: none">
+            <thead>
+                <tr>
+                    <th>Doctor's Name</th>
+                    <th>Doctor's Appointment</th>
+                    <th>Caregiver's Name</th>
+                    <th>Morning Medicine</th>
+                    <th>Afternoon Medicine</th>
+                    <th>Night Medicine</th>
+                    <th>Breakfast</th>
+                    <th>Lunch</th>
+                    <th>Dinner</th>
+                </tr>
+            </thead>
+            <tbody id="familyActivityInfo">
+
+            </tbody>
+        </table>
+    </form>
 </div>
+
+<script>
+    const dateInput = document.getElementById("date");
+    const familyCode = document.getElementById("family_code");
+    const patientID = document.getElementById("patientID");
+    const familyMemberForm = document.getElementById("familyMemberForm");
+    const familyActivityTable = document.getElementById("familyActivityTable");
+    const familyActivityInfo = document.getElementById("familyActivityInfo");
+    const okBtn = document.getElementById("okBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    let requestID = 0;
+
+    okBtn.addEventListener("click", function() {
+        const date = dateInput.value;
+        const code = familyCode.value;
+        const id = patientID.value.trim();
+
+        if (!date || !code || !id) {
+            alert("Please fill out all fields.");
+            return;
+        }
+
+        familyActivityInfo.innerHTML = "";
+        familyActivityTable.style.display = "none";
+
+        const currentRequest = ++requestID;
+        const formData = new FormData(familyMemberForm);
+
+        fetch("/family_member_home/patient-activity", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Could not retrieve patient activity. Check your Patient ID and Family Code.");
+            }
+
+            return response.json();
+        })
+        .then(records => {
+            if (currentRequest !== requestID) {
+                return;
+            }
+
+            if (records.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 9;
+                cell.textContent = "No patient activity found for this date.";
+
+                row.appendChild(cell);
+                familyActivityInfo.appendChild(row);
+            } else {
+                records.forEach(record => {
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        record.doctor_name,
+                        record.doctor_appointment,
+                        record.caregiver_name,
+                        record.morning_medicine,
+                        record.afternoon_medicine,
+                        record.night_medicine,
+                        record.breakfast,
+                        record.lunch,
+                        record.dinner
+                    ];
+
+                    values.forEach(value => {
+                        const cell = document.createElement("td");
+
+                        cell.textContent = value ?? "N/A";
+
+                        row.appendChild(cell);
+                    });
+
+                    familyActivityInfo.appendChild(row);
+                });
+            }
+
+            familyActivityTable.style.display = "table";
+        })
+        .catch(error => {
+            if (currentRequest === requestID) {
+                alert(error.message);
+            }
+        });
+    });
+
+    dateInput.addEventListener("change", function() {
+        requestID++;
+
+        familyActivityTable.style.display = "none";
+        familyActivityInfo.innerHTML = "";
+    });
+
+    familyCode.addEventListener("input", function() {
+        requestID++;
+
+        familyActivityTable.style.display = "none";
+        familyActivityInfo.innerHTML = "";
+    });
+
+    patientID.addEventListener("input", function() {
+        requestID++;
+
+        familyActivityTable.style.display = "none";
+        familyActivityInfo.innerHTML = "";
+    });
+
+    cancelBtn.addEventListener("click", function() {
+        requestID++;
+
+        familyActivityTable.style.display = "none";
+        familyActivityInfo.innerHTML = "";
+    });
+</script>
 @endsection

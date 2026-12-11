@@ -1,6 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PatientsController;
+use App\Http\Controllers\DoctorHomeController;
+use App\Http\Controllers\PatientsOfDoctorController;
+use App\Http\Controllers\PatientHomeController;
+use App\Http\Controllers\FamilyMemberHomeController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\AdditionalPatientInfoController;
@@ -19,90 +24,126 @@ Route::get('/login', function () {
     return view('layouts.login');
 });
 
-//Additional Patient Information
+// Additional Patient Information
 Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 'index']);
-    //->middleware('access:6');
+//->middleware('access:6');
+
+Route::get('/patients/patient-list', [PatientsController::class, 'patientList']);
 
 Route::get('/patients/{patientID}', [AdditionalPatientInfoController::class, 'findPatient']);
-    //->middleware('access:6');
+//->middleware('access:6');
 
+// Caregiver
 Route::get('/caregiver', function () {
     return view('layouts.caregiverPage');
 });
 
-// Preview
+// Roster
 Route::get('/roster', function () {
     return view('layouts.Roster');
 });
 
-Route::get('/doctors_appointment', function() {
+// Doctor's Appointment
+Route::get('/doctors_appointment', function () {
     return view('layouts.doctors_appointment');
-}); //->middleware('access:6');
+});
 
-//Roll Assignment
+// Role Assignment
 Route::get('/role_assignment', [RoleController::class, 'index']);
-    //->middleware('access:7');
+//->middleware('access:7');
 
-Route::post('/role_assignment', [RoleController::class, 'store']); 
-    //->middleware('access:7');
+Route::post('/role_assignment', [RoleController::class, 'store']);
+//->middleware('access:7');
 
-//Registration Approval
-Route::get('/registration_approval', [RegistrationApprovalController::class, 'index']); 
-    //->middleware('access:6);
+// Registration Approval
+Route::get('/registration_approval', [RegistrationApprovalController::class, 'index']);
+//->middleware('access:6');
 
 Route::get('/pending_registrations', [RegistrationApprovalController::class, 'pendingRegistrations']);
-    //->middleware('access:6');
+//->middleware('access:6');
 
-Route::post('registration_approval', [RegistrationApprovalController::class, 'store']);
-    //->middleware('access:6');
+Route::post('/registration_approval', [RegistrationApprovalController::class, 'store']);
+//->middleware('access:6');
 
-Route::get('/doctors_home', function() {
-    return view('layouts.doctors_home');
-}); //->middleware('access:6');
-
-Route::get('/patients', function() {
-    return view('layouts.patients');
-}); //->middleware('access:6');
-
-Route::get('/patient_of_doctor', function() {
-    return view('layouts.patient_of_doctor');
-}); //->middleware('access:6');
-
-//Payment
-Route::get('/payment', [PaymentController::class, 'index']); 
-    //->middleware('access:7');
+// Payment
+Route::get('/payment', [PaymentController::class, 'index']);
+//->middleware('access:7');
 
 Route::get('/payment/patient/{id}', [PaymentController::class, 'getPatientBalance']);
-    //->middleware('access:7');
+//->middleware('access:7');
 
 Route::post('/payment/update-billing', [PaymentController::class, 'updateBilling']);
-    //->middleware('access:7');
+//->middleware('access:7');
 
 Route::post('/payment/submit-billing', [PaymentController::class, 'submitBilling']);
-    //->middleware('access:7');
+//->middleware('access:7');
 
-//New Roster
-Route::get('/new_roster', [NewRosterController::class, 'index']); 
-    //->middleware('access:6');
+// New Roster
+Route::get('/new_roster', [NewRosterController::class, 'index']);
+//->middleware('access:6');
 
 Route::get('/new_roster/available-employees', [NewRosterController::class, 'getAvailableEmployees']);
-    //->middleware('access:6');
+//->middleware('access:6');
 
 Route::post('/new_roster', [NewRosterController::class, 'store']);
-    //->middleware('access:6');
+//->middleware('access:6');
 
-Route::get('/employees', function() {
+// Employees
+Route::get('/employees', function () {
     return view('layouts.employees');
-}); //->middleware('access:6');
+});
 
-Route::get('/patients', function() {
-    return view('layouts.patients');
-}); //->middleware('access:6');
-
-Route::get('/familymember_home', function() {
-    return view('layouts.familymember_home');
-}); //->middleware('access:6');
-
-Route::get('/admins_report', function() {
+// Admin's Report
+Route::get('/admins_report', function () {
     return view('layouts.admins_report');
-}); //->middleware('access:6')
+});
+
+// Patients
+Route::get('/patients', [PatientsController::class, 'index']);
+
+// Doctor's Home
+Route::get('/doctors_home', [DoctorHomeController::class, 'index']);
+
+Route::get('/doctors_home/old-appointments', [DoctorHomeController::class, 'oldAppointments']);
+
+Route::get('/doctors_home/upcoming-appointments', [DoctorHomeController::class, 'upcomingAppointments']);
+
+// Patient of Doctor
+Route::get('/patient_of_doctor', [PatientsOfDoctorController::class, 'index']);
+
+Route::get('/patient_of_doctor/prescriptions', [PatientsOfDoctorController::class, 'prescriptions']);
+
+Route::post('/patient_of_doctor/save-prescription', [PatientsOfDoctorController::class, 'store']);
+
+// Patient's Home
+Route::get('/PatientsHome', [PatientHomeController::class, 'index']);
+
+Route::get('/PatientsHome/patient-activity', [PatientHomeController::class, 'patientActivity']);
+
+// Family Member's Home
+Route::get('/familymember_home', [FamilyMemberHomeController::class, 'index']);
+
+Route::post('/familymember_home/patient-activity', [FamilyMemberHomeController::class, 'patientActivity'])
+    ->middleware('throttle:10,1');
+
+// Compatibility with previous JavaScript endpoints
+Route::get('/doctor_home', [DoctorHomeController::class, 'index']);
+
+Route::get('/doctor_home/old-appointments', [DoctorHomeController::class, 'oldAppointments']);
+
+Route::get('/doctor_home/upcoming-appointments', [DoctorHomeController::class, 'upcomingAppointments']);
+
+Route::get('/patients_of_doctor', [PatientsOfDoctorController::class, 'index']);
+
+Route::get('/patients_of_doctor/prescriptions', [PatientsOfDoctorController::class, 'prescriptions']);
+
+Route::post('/patients_of_doctor/save-prescription', [PatientsOfDoctorController::class, 'store']);
+
+Route::get('/patient_home', [PatientHomeController::class, 'index']);
+
+Route::get('/patient_home/patient-activity', [PatientHomeController::class, 'patientActivity']);
+
+Route::get('/family_member_home', [FamilyMemberHomeController::class, 'index']);
+
+Route::post('/family_member_home/patient-activity', [FamilyMemberHomeController::class, 'patientActivity'])
+    ->middleware('throttle:10,1');
