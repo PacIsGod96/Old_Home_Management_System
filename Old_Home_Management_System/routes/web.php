@@ -15,6 +15,7 @@ Route::get('/', function () {
     return view('home');
 });
 
+// REGISTER PAGE
 Route::get('/register', [RegisterController::class, 'showRegister']);
 Route::post('/register', [RegisterController::class, 'register']);
 
