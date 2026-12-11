@@ -8,6 +8,7 @@ use App\Models\User;
 
 class EmployeeController extends Controller
 {
+    //Get the employees page 
     public function index()
     {
         $currentUser = User::with('role')->find(session('user_id'));
@@ -17,6 +18,7 @@ class EmployeeController extends Controller
         return view('layouts.employees', compact('canChangeSalary'));
     }
 
+    //get all current employees
     public function getEmployees(Request $request)
     {
         $filter = $request->query('filter', 'all');
@@ -58,6 +60,7 @@ class EmployeeController extends Controller
         return response()->json($employees->values());
     }
 
+    //save the new salary if changed
     public function updateSalary(Request $request)
     {
         $validated = $request->validate([
