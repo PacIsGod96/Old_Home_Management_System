@@ -133,6 +133,11 @@
             });
 
             document.getElementById("bookAppointment").style.display = "inline-block";
+        })
+        .catch(error => {
+            doctorsDiv.style.display = "none";
+            document.getElementById("bookAppointment").style.display = "none";
+            alert(error.message);
         });
     });
     document.getElementById("bookAppointment").addEventListener("click", function() {

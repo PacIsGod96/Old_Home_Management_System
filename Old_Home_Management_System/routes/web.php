@@ -11,18 +11,24 @@ use App\Http\Controllers\RegistrationApprovalController;
 use App\Http\Controllers\AdditionalPatientInfoController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\NewRosterController;
+use App\Http\Controllers\DoctorsAppointmentController;
+use App\Http\Controllers\AdminsReportController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\EmployeeController;
 
 Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/register', function () {
-    return view('layouts.register');
-});
+// REGISTER PAGE
+Route::get('/register', [RegisterController::class, 'showRegister']);
+Route::post('/register', [RegisterController::class, 'register']);
 
-Route::get('/login', function () {
-    return view('layouts.login');
-});
+// LOGIN PAGE
+Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::get('/logout', [LoginController::class, 'logout']);
 
 // Additional Patient Information
 Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 'index']);
@@ -43,10 +49,15 @@ Route::get('/roster', function () {
     return view('layouts.Roster');
 });
 
-// Doctor's Appointment
-Route::get('/doctors_appointment', function () {
-    return view('layouts.doctors_appointment');
-});
+//Doctors Appointment
+Route::get('/doctors_appointment', [DoctorsAppointmentController::class, 'index']);
+    //->middleware('access:6');
+
+Route::get('/available-doctors', [DoctorsAppointmentController::class, 'getAvailableDoctors']);
+    //->middleware('access:6');
+
+Route::post('/doctors_appointment', [DoctorsAppointmentController::class, 'store']);
+    //->middleware('access:6');
 
 // Role Assignment
 Route::get('/role_assignment', [RoleController::class, 'index']);
@@ -88,15 +99,15 @@ Route::get('/new_roster/available-employees', [NewRosterController::class, 'getA
 Route::post('/new_roster', [NewRosterController::class, 'store']);
 //->middleware('access:6');
 
-// Employees
-Route::get('/employees', function () {
-    return view('layouts.employees');
-});
+//Employees
+Route::get('/employees', [EmployeeController::class, 'index']); 
+    //->middleware('access:6');
 
-// Admin's Report
-Route::get('/admins_report', function () {
-    return view('layouts.admins_report');
-});
+Route::get('/employees/list', [EmployeeController::class, 'getEmployees']);
+    //->middleware('access:6');
+
+Route::post('/employees/salary', [EmployeeController::class, 'updateSalary']);
+    //->middleware('access:7');
 
 // Patients
 Route::get('/patients', [PatientsController::class, 'index']);
@@ -147,3 +158,9 @@ Route::get('/family_member_home', [FamilyMemberHomeController::class, 'index']);
 
 Route::post('/family_member_home/patient-activity', [FamilyMemberHomeController::class, 'patientActivity'])
     ->middleware('throttle:10,1');
+//Admins Report
+Route::get('/admins_report', [AdminsReportController::class, 'index']); 
+    //->middleware('access:6')
+
+Route::get('/admins_report/missed-activity', [AdminsReportController::class, 'getMissedActivity']);
+    //->middleware('access:6')

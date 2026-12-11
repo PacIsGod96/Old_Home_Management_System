@@ -12,32 +12,32 @@
     <nav class="navbar">
         <div class="nav-brand">Old Home Care</div>
         <div class="nav-links">
-            <!-- @if(!session()->has('user_id')) -->
+            @if(!session()->has('user_id'))
 
                 <a href="/">Home</a>
                 <a href="/login">Login</a>
                 <a href="/register">Register</a>
-            <!-- @else -->
+            @else
                 
                 <a href="/dashboard">Dashboard</a>
 
-                <!-- @if(session('role') === 'Admin' || session('role') === 'Supervisor') -->
+                @if(session('role') === 'Admin' || session('role') === 'Supervisor')
                     <a href="/approvals">Approvals</a>
                     <a href="/roster">Roster</a>
                     <a href="/employees">Employees</a>
-                <!-- @endif -->
+                @endif
 
-                <!-- @if(session('role') === 'Admin') -->
+                @if(session('role') === 'Admin')
                     <a href="/reports">Reports</a>
                     <a href="/payments">Payments</a>
-                <!-- @endif -->
+                @endif
 
-                <!-- @if(session('role') === 'Doctor') -->
+                @if(session('role') === 'Doctor')
                     <a href="/appointments">Appointments</a>
-                <!-- @endif -->
+                @endif
 
                 <a href="/logout" class="btn-outline">Logout</a>
-            <!-- @endif -->
+            @endif
         </div>
     </nav>
 </header>
