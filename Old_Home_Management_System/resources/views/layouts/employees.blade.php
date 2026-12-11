@@ -7,15 +7,17 @@
     <h2>Employees</h2>
     <form action="/employees" method="GET" id="employeesForm">
         @csrf
-        <div class="form-group" id="idSalary">
-            <label for="empID">Employee ID</label>
-            <input type="text" id="empID" name="empID" required>
+        @if ($canChangeSalary)
+            <div class="form-group" id="idSalary">
+                <label for="empID">Employee ID</label>
+                <input type="text" id="empID" name="empID" required>
 
-            <label for="newSalary">New Salary</label>
-            <input type="number" id="newSalary" name="newSalary" min="0" step="0.01" required>
-        </div>
-        <button type="button" class="btn" id="newSalaryBtn">Submit New Salary</button>
-        <label for="filter" Style="margin: 15px 0 0 0">Filter Employees By</label>
+                <label for="newSalary">New Salary</label>
+                <input type="number" id="newSalary" name="newSalary" min="0" step="0.01" required>
+            </div>
+            <button type="button" class="btn" id="newSalaryBtn">Submit New Salary</button>
+        @endif
+            <label for="filter" Style="margin: 15px 0 0 0">Filter Employees By</label>
         <select name="filter" id="filter">
             <option value="all">All</option>
             <option value="id">ID</option>
@@ -43,6 +45,7 @@
     const newSalary = document.getElementById("newSalary");
     const employeeList = document.getElementById("employeeList");
     const filter = document.getElementById("filter");
+    const salaryBtn = document.getElementById("newSalaryBtn")
 
     function getEmployees() {
         fetch("/employees/list", {
@@ -51,7 +54,7 @@
             }
         })
         .then(response => {
-            if (!response =>) {
+            if (!response.ok) {
                 throw new Error("Could not retrieve employees.");
             }
 
@@ -85,7 +88,7 @@
     filter.addEventListener("change", function() {
         const selectedFilter = filter.value;
 
-        fetch(`/employees/list?filter=${encodeURIcomponent(selectedFilter)}`, {
+        fetch(`/employees/list?filter=${encodeURIComponent(selectedFilter)}`, {
             headers: {
                 "Accept": "application/json"
             }
@@ -105,51 +108,53 @@
         });
     });
 
-    document.getElementById("newSalaryBtn").addEventListener("click", function() {
-        const id = empID.value.trim();
-        const salary = Number(newSalary.value);
+    if (salaryBtn) {
+        salaryBtn.addEventListener("click", function() {
+            const id = empID.value.trim();
+            const salary = Number(newSalary.value);
 
-        if (!id) {
-            alert("Please enter an Employee ID.")
-            return;
-        }
-
-        if (newSalary.value.trim() === "" || !Number.isFinite(salary) || salary < 0) {
-            alert("Please enter a valid salary");
-            return;
-        }
-
-        fetch("/employees/salary", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-            },
-            body: JSON.stringify({
-                EmployeeID: id,
-                Salary: salary
-            })
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Could not update employee salary");
+            if (!id) {
+                alert("Please enter an Employee ID.")
+                return;
             }
 
-            return response.json()
-        })
-        .then(result => {
-            alert("Employee salary successfully updated!");
+            if (newSalary.value.trim() === "" || !Number.isFinite(salary) || salary < 0) {
+                alert("Please enter a valid salary");
+                return;
+            }
 
-            empID.value = "";
-            newSalary.value = "";
+            fetch("/employees/salary", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({
+                    EmployeeID: id,
+                    Salary: salary
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not update employee salary");
+                }
 
-            getEmployees();
-        })
-        .catch(error => {
-            alert(error.message);
+                return response.json()
+            })
+            .then(result => {
+                alert("Employee salary successfully updated!");
+
+                empID.value = "";
+                newSalary.value = "";
+
+                getEmployees();
+            })
+            .catch(error => {
+                alert(error.message);
+            });
         });
-    });
+    }
 
     getEmployees();
 </script>
