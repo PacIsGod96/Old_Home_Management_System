@@ -10,6 +10,7 @@ use App\Http\Controllers\DoctorsAppointmentController;
 use App\Http\Controllers\AdminsReportController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\EmployeeController;
 
 Route::get('/', function () {
     return view('home');
@@ -102,9 +103,15 @@ Route::get('/new_roster/available-employees', [NewRosterController::class, 'getA
 Route::post('/new_roster', [NewRosterController::class, 'store']);
     //->middleware('access:6');
 
-Route::get('/employees', function() {
-    return view('layouts.employees');
-}); //->middleware('access:6');
+//Employees
+Route::get('/employees', [EmployeeController::class, 'index']); 
+    //->middleware('access:6');
+
+Route::get('/employees/list', [EmployeeController::class, 'getEmployees']);
+    //->middleware('access:6');
+
+Route::post('/employees/salary', [EmployeeController::class, 'updateSalary']);
+    //->middleware('access:7');
 
 Route::get('/patients', function() {
     return view('layouts.patients');
