@@ -8,18 +8,20 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\NewRosterController;
 use App\Http\Controllers\DoctorsAppointmentController;
 use App\Http\Controllers\AdminsReportController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/register', function () {
-    return view('layouts.register');
-});
+Route::get('/register', [RegisterController::class, 'showRegister']);
+Route::post('/register', [RegisterController::class, 'register']);
 
-Route::get('/login', function () {
-    return view('layouts.login');
-});
+// LOGIN PAGE
+Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::get('/logout', [LoginController::class, 'logout']);
 
 //Additional Patient Information
 Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 'index']);
