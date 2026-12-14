@@ -13,9 +13,11 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\NewRosterController;
 use App\Http\Controllers\DoctorsAppointmentController;
 use App\Http\Controllers\AdminsReportController;
+use App\Http\Controllers\CaregiverController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\EmployeeController;
+
 
 Route::get('/', function () {
     return view('home');
@@ -34,13 +36,8 @@ Route::get('/logout', [LoginController::class, 'logout']);
 Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 'index']);
 //->middleware('access:6');
 
-Route::get('/patients/{patientID}', [AdditionalPatientInfoController::class, 'findPatient']);
-//->middleware('access:6');
-
 // Caregiver
-Route::get('/caregiver', function () {
-    return view('layouts.caregiverPage');
-});
+Route::get('/caregiver', [CaregiverController::class, 'index']);
 
 // Roster
 Route::get('/roster', function () {
@@ -111,6 +108,9 @@ Route::post('/employees/salary', [EmployeeController::class, 'updateSalary']);
 Route::get('/patients', [PatientsController::class, 'index']);
 
 Route::get('/patients/patient-list', [PatientsController::class, 'patientList']);
+
+Route::get('/patients/{patientID}', [AdditionalPatientInfoController::class, 'findPatient']);
+//->middleware('access:6');
 
 // Doctor's Home
 Route::get('/doctors_home', [DoctorHomeController::class, 'index']);
