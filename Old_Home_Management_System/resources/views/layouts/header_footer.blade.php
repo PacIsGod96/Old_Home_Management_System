@@ -10,44 +10,65 @@
 <body>
 <header>
     <nav class="navbar">
-        <div class="nav-brand">Old Home Care</div>
+        <a href="/" class="nav-brand">Old Home Care</a>
+
         <div class="nav-links">
             @if(!session()->has('user_id'))
-
-                <a href="/">Home</a>
-                <a href="/login">Login</a>
-                <a href="/register">Register</a>
+                <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">Home</a>
+                <a href="/roster" class="{{ request()->is('roster') ? 'active' : '' }}">Roster</a>
+                <a href="/login" class="{{ request()->is('login') ? 'active' : '' }}">Login</a>
+                <a href="/register" class="{{ request()->is('register') ? 'active' : '' }}">Register</a>
             @else
-                
-                <a href="/dashboard">Dashboard</a>
+                <a href="/roster" class="{{ request()->is('roster') ? 'active' : '' }}">Roster</a>
 
-                @if(session('role') === 'Admin' || session('role') === 'Supervisor')
-                    <a href="/approvals">Approvals</a>
-                    <a href="/roster">Roster</a>
-                    <a href="/employees">Employees</a>
+                @if(in_array(session('role'), ['Admin', 'Supervisor']))
+                    <a href="/registration_approval" class="{{ request()->is('registration_approval') ? 'active' : '' }}">Approvals</a>
+                    <a href="/additional_patient_info" class="{{ request()->is('additional_patient_info') ? 'active' : '' }}">Patient Info</a>
+                    <a href="/doctors_appointment" class="{{ request()->is('doctors_appointment') ? 'active' : '' }}">Appointments</a>
+                    <a href="/employees" class="{{ request()->is('employees') ? 'active' : '' }}">Employees</a>
+                    <a href="/patients" class="{{ request()->is('patients') ? 'active' : '' }}">Patients</a>
+                    <a href="/admins_report" class="{{ request()->is('admins_report') ? 'active' : '' }}">Report</a>
                 @endif
 
                 @if(session('role') === 'Admin')
-                    <a href="/reports">Reports</a>
-                    <a href="/payments">Payments</a>
+                    <a href="/role_assignment" class="{{ request()->is('role_assignment') ? 'active' : '' }}">Roles</a>
+                    <a href="/payment" class="{{ request()->is('payment') ? 'active' : '' }}">Payments</a>
                 @endif
 
                 @if(session('role') === 'Doctor')
-                    <a href="/appointments">Appointments</a>
+                    <a href="/doctors_home" class="{{ request()->is('doctors_home') ? 'active' : '' }}">My Appointments</a>
+                    <a href="/patients" class="{{ request()->is('patients') ? 'active' : '' }}">Patients</a>
                 @endif
 
+                @if(session('role') === 'Caregiver')
+                    <a href="/caregiver" class="{{ request()->is('caregiver') ? 'active' : '' }}">Daily Duty</a>
+                    <a href="/patients" class="{{ request()->is('patients') ? 'active' : '' }}">Patients</a>
+                @endif
+
+                @if(session('role') === 'Patient')
+                    <a href="/patients" class="{{ request()->is('patients') ? 'active' : '' }}">My Home</a>
+                @endif
+
+                @if(session('role') === 'Family Member')
+                    <a href="/familymember_home" class="{{ request()->is('familymember_home') ? 'active' : '' }}">Family Portal</a>
+                @endif
+
+                <span class="user-badge">{{ session('role') }}</span>
                 <a href="/logout" class="btn-outline">Logout</a>
             @endif
         </div>
     </nav>
 </header>
 
-    <main class="container">
-        @yield('content')
-    </main>
+<main class="container">
+    @yield('content')
+</main>
 
-    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem;">
-        &copy; 2026 Old Home Management System
-    </footer>
+<footer class="site-footer">
+    <div class="footer-content">
+        <span><strong>Old Home Care</strong> &mdash; Senior Living &amp; Medical Management</span>
+        <span>&copy; 2026 Old Home Management System</span>
+    </div>
+</footer>
 </body>
 </html>
