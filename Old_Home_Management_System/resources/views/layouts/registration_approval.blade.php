@@ -80,7 +80,7 @@
                     approved: approve
                 });
             }
-        });
+        }
 
         if (decisions.length === 0) {
             alert("Please select at least one decisions.");
