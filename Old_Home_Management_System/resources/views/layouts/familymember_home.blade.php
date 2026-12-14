@@ -84,12 +84,15 @@
             },
             body: formData
         })
-        .then(response => {
+        .then(async response => {
+            const data = await response.json()
+
             if (!response.ok) {
-                throw new Error("Could not retrieve patient activity. Check your Patient ID and Family Code.");
+                console.log("Laravel error:", data);
+                throw new Error(data.message || "Something went wrong");
             }
 
-            return response.json();
+            return data;
         })
         .then(records => {
             if (currentRequest !== requestID) {
