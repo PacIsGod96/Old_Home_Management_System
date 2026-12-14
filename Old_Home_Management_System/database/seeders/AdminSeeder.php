@@ -14,18 +14,27 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
+        $roles = [
+            ['RoleName' => 'Admin', 'AccessLevel' => 7],
+            ['RoleName' => 'Supervisor', 'AccessLevel' => 6],
+            ['RoleName' => 'Doctor', 'AccessLevel' => 5],
+            ['RoleName' => 'Caregiver', 'AccessLevel' => 4],
+            ['RoleName' => 'Patient', 'AccessLevel' => 2],
+            ['RoleName' => 'Family Member', 'AccessLevel' => 1],
+        ];
+
+        foreach ($roles as $role) {
+            DB::table('roles')->updateOrInsert(
+                ['RoleName' => $role['RoleName']],
+                ['AccessLevel' => $role['AccessLevel']]
+            );
+        }
+
         $adminRole = DB::table('roles')
             ->where('RoleName', 'Admin')
             ->first();
 
-        if (!$adminRole) {
-            $roleID = DB::table('roles')->insertGetId([
-                'RoleName' => 'Admin',
-                'AccessLevel' => 7
-            ]);
-        } else {
-            $roleID = $adminRole->RoleID;
-        }
+        $roleID = $adminRole->RoleID;
 
         $admins = [
             [
