@@ -17,15 +17,23 @@ class RoleController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'RoleName' => 'required|string|max:255|unique:roles,RoleName',
+            'RoleName' => 'required|string|exists:roles,RoleName',
             'AccessLevel' => 'required|integer|min:1|max:7'
         ]);
 
-        $role = Role::create($validated);
+        $role = Role::where('RoleName', $validated['RoleName'])->firstOrFail();
+
+        if ($role->RoleName === 'Admin') {
+            return response()->json([
+                'message' => 'The admin access level cannot be changed.'
+            ], 403);
+        }
+        $role->AccessLevel = $validated['AccessLevel'];
+        $role->save();
 
         return response()->json([
-            'message' => 'Role successfully created!',
+            'message' => 'Role access level successfully updated!',
             'role' => $role
-        ], 201);
+        ]);
     }
 }

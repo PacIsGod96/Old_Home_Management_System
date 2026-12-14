@@ -18,10 +18,8 @@
             <label for="role">Role</label>
             <select id="role" name="role" required>
                 <option value="">Select Role</option>
-                <option value="Admin" {{ old('role') == 'Admin' ? 'selected' : '' }}>Admin</option>
                 <option value="Supervisor" {{ old('role') == 'Supervisor' ? 'selected' : '' }}>Supervisor</option>
                 <option value="Doctor" {{ old('role') == 'Doctor' ? 'selected' : '' }}>Doctor</option>
-                <option value="Employee" {{ old('role') == 'Employee' ? 'selected' : '' }}>Employee</option>
                 <option value="Caregiver" {{ old('role') == 'Caregiver' ? 'selected' : '' }}>Caregiver</option>
                 <option value="Patient" {{ old('role') == 'Patient' ? 'selected' : '' }}>Patient</option>
                 <option value="Family Member" {{ old('role') == 'Family Member' ? 'selected' : '' }}>Family Member</option>

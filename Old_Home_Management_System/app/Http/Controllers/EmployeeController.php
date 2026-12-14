@@ -23,21 +23,25 @@ class EmployeeController extends Controller
     {
         $filter = $request->query('filter', 'all');
 
-        $employees = Employees::with('user.role')->get()
-            ->map(function ($employee) {
-                $user = $employee->user;
+        $employees = Employees::whereHas('user', function ($query) {
+            $query->where('IsApproved', true);
+        })
+        ->with('user.role')
+        ->get()
+        ->map(function ($employee) {
+            $user = $employee->user;
 
-                return [
-                    'id' => $employee->EmployeeID,
-                    'name' => $user
-                        ? $user->FirstName . ' ' . $user->LastName
-                        : 'N/A',
-                    'role' => $user && $user->role
-                        ? $user->role->RoleName
-                        : 'N/A',
-                    'salary' => $employee->Salary
-                ];
-            });
+            return [
+                'id' => $employee->EmployeeID,
+                'name' => $user
+                    ? $user->FirstName . ' ' . $user->LastName
+                    : 'N/A',
+                'role' => $user && $user->role
+                    ? $user->role->RoleName
+                    : 'N/A',
+                'salary' => $employee->Salary
+            ];
+        });
 
         switch ($filter) {
             case 'id':
