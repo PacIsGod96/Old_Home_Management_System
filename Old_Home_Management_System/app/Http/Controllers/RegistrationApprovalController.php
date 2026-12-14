@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Approval;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class RegistrationApprovalController extends Controller
@@ -41,7 +42,7 @@ class RegistrationApprovalController extends Controller
     {
         $validated = $request->validate([
             'decisions' => 'required|array|min:1',
-            'decisions.*.id' => 'required|integer|distinct|exists:approval,ApprovalID',
+            'decisions.*.id' => 'required|integer|distinct|exists:approvals,ApprovalID',
             'decisions.*.approved' => 'required|boolean'
         ]);
 
@@ -56,6 +57,12 @@ class RegistrationApprovalController extends Controller
                 $approval->IsApproved = $decision['approved'];
                 $approval->ApprovedBy = session('user_id');
                 $approval->ApproveDate = now();
+                $approval->save();
+
+                $user = User::findOrFail($approval->UserID);
+
+                $user->IsApproved = $decision['approved'];
+                $user->save();
             }
         });
 

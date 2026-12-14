@@ -34,8 +34,6 @@ Route::get('/logout', [LoginController::class, 'logout']);
 Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 'index']);
 //->middleware('access:6');
 
-Route::get('/patients/patient-list', [PatientsController::class, 'patientList']);
-
 Route::get('/patients/{patientID}', [AdditionalPatientInfoController::class, 'findPatient']);
 //->middleware('access:6');
 
@@ -111,6 +109,8 @@ Route::post('/employees/salary', [EmployeeController::class, 'updateSalary']);
 
 // Patients
 Route::get('/patients', [PatientsController::class, 'index']);
+
+Route::get('/patients/patient-list', [PatientsController::class, 'patientList']);
 
 // Doctor's Home
 Route::get('/doctors_home', [DoctorHomeController::class, 'index']);
