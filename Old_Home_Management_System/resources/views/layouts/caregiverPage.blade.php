@@ -22,9 +22,9 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- @forelse($patients ?? [] as $patient) -->
+                 @forelse($patients ?? [] as $patient)
                     <tr>
-                        <td>{{ $patient->FirstName }} {{ $patient->LastName }}</td>
+                        <td>{{ $patient->user?->FirstName }} {{ $patient->user?->LastName }}</td>
                         <td><input type="checkbox" name="logs[{{ $patient->PatientID }}][morning_med]" value="1" {{ $patient->MorningMedTaken ? 'checked' : '' }}></td>
                         <td><input type="checkbox" name="logs[{{ $patient->PatientID }}][afternoon_med]" value="1" {{ $patient->AfternoonMedTaken ? 'checked' : '' }}></td>
                         <td><input type="checkbox" name="logs[{{ $patient->PatientID }}][night_med]" value="1" {{ $patient->NightMedTaken ? 'checked' : '' }}></td>
@@ -32,17 +32,11 @@
                         <td><input type="checkbox" name="logs[{{ $patient->PatientID }}][lunch]" value="1" {{ $patient->Lunch ? 'checked' : '' }}></td>
                         <td><input type="checkbox" name="logs[{{ $patient->PatientID }}][dinner]" value="1" {{ $patient->Dinner ? 'checked' : '' }}></td>
                     </tr>
-                <!-- @empty -->
+                @empty
                     <tr>
-                        <td>Sample Patient</td>
-                        <td><input type="checkbox" name="sample[morning_med]" value="1"></td>
-                        <td><input type="checkbox" name="sample[afternoon_med]" value="1"></td>
-                        <td><input type="checkbox" name="sample[night_med]" value="1"></td>
-                        <td><input type="checkbox" name="sample[breakfast]" value="1"></td>
-                        <td><input type="checkbox" name="sample[lunch]" value="1"></td>
-                        <td><input type="checkbox" name="sample[dinner]" value="1"></td>
+                        <td colspan="7">No patients assigned to you today.</td>
                     </tr>
-                <!-- @endforelse -->
+                @endforelse
             </tbody>
         </table>
 

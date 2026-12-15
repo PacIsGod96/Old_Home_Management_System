@@ -9,7 +9,12 @@
         <label for="filter_date" style="margin: 0;">Date:</label>
         <input type="date" id="filter_date" name="date" value="{{ request('date', date('Y-m-d')) }}" style="width: auto;">
         <button type="submit" class="btn">View</button>
+        
     </form>
+
+    @if(in_array(session('role'), ['Admin', 'Supervisor']) || !session()->has('role'))
+        <a href="/new_roster" class="btn" style="text-decoration: none;">New Roster Entry</a>
+    @endif
 </div>
 
 
@@ -28,7 +33,7 @@
             </tr>
         </thead>
         <tbody>
-            <!-- @forelse($roster ?? [] as $entry) -->
+            @forelse($roster ?? [] as $entry)
                 <tr>
                     <td rowspan="2">RosterDate</td>
                     <td rowspan="2">Supervisor</td>
@@ -44,8 +49,8 @@
                     <td>Group: 'Group C'</td>
                     <td>Group: 'Group D'</td>
                 </tr>
-            <!-- @empty -->
-                <!-- Sample preview-->
+            @empty
+                <!-- Sample preview -->
                 <tr>
                     <td rowspan="2">{{ date('Y-m-d') }}</td>
                     <td rowspan="2">Sample Supervisor</td>

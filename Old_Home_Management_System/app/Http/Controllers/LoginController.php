@@ -52,7 +52,7 @@ class LoginController extends Controller
             'Admin', 'Supervisor' => redirect('/roster'),
             'Doctor' => redirect('/doctors_home'),
             'Caregiver' => redirect('/caregiver'),
-            'Patient' => redirect('/patients'),
+            'Patient' => redirect('/PatientsHome'),
             'Family Member' => redirect('/familymember_home'),
             default => redirect('/'),
         };
