@@ -14,16 +14,11 @@ class AdditionalPatientInfoController extends Controller
     }
 
     //Find Patient and retreive additional info
-    public function findPatient(Request $request)
-    {
-        $validated = $request->validate([
-            'patientID' => 'required|integer'
-        ]);
+    public function findPatient(int $patientID)
+    {   
+        $patient = Patient::with('user')->find($patientID);
 
-        $patient = Patient::with('user')
-            ->find($validated['patientID']);
-
-        if (!$patient || $patient->user) {
+        if (!$patient || !$patient->user) {
             return response()->json([
                 'message' => 'Patient ID not found.'
             ], 404);

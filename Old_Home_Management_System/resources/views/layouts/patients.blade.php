@@ -41,9 +41,12 @@
                 "Accept": "application/json"
             }
         })
-        .then(response => {
+        .then(async response => {
             if (!response.ok) {
-                throw new Error("Could not retrieve patients.");
+                const errorText = await response.text();
+                console.log("Status:", response.status);
+                console.log("Error:", errorText);
+                throw new Error("Could not retrieve patients. Status: " + response.status);
             }
 
             return response.json();
