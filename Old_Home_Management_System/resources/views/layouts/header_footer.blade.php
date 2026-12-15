@@ -15,7 +15,6 @@
         <div class="nav-links">
             @if(!session()->has('user_id'))
                 <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">Home</a>
-                <a href="/roster" class="{{ request()->is('roster') ? 'active' : '' }}">Roster</a>
                 <a href="/login" class="{{ request()->is('login') ? 'active' : '' }}">Login</a>
                 <a href="/register" class="{{ request()->is('register') ? 'active' : '' }}">Register</a>
             @else
