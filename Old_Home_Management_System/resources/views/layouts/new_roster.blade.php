@@ -179,5 +179,45 @@
                 '<option value="">Select a Caregiver</option>';
         });
     });
+
+    document.getElementById("submitRoster").addEventListener("click", function() {
+        const form = document.getElementById("newRosterForm");
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        fetch(form.action, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: new FormData(form)
+        })
+        .then(async response => {
+            const result = await response.json();
+
+            if (!response.ok) {
+                const errorMessage = result.errors
+                    ? Object.values(result.errors).flat().join("\n")
+                    : result.message;
+
+                throw new Error(errorMessage || "Could not create roster.");
+            }
+
+            return result;
+        })
+        .then(result => {
+            alert(result.message);
+
+            form.reset();
+            rosterContent.style.display = "none";
+            availableCaregivers = [];
+        })
+        .catch(error => {
+            alert(error.message);
+        });
+    });
 </script>
 @endsection

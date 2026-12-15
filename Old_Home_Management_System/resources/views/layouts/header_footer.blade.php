@@ -23,6 +23,7 @@
                 @if(in_array(session('role'), ['Admin', 'Supervisor']))
                     <a href="/registration_approval" class="{{ request()->is('registration_approval') ? 'active' : '' }}">Approvals</a>
                     <a href="/additional_patient_info" class="{{ request()->is('additional_patient_info') ? 'active' : '' }}">Patient Info</a>
+                    <a href="/new_roster" class="{{ request()->is('new_roster') ? 'active' : '' }}">New Roster</a>
                     <a href="/doctors_appointment" class="{{ request()->is('doctors_appointment') ? 'active' : '' }}">Appointments</a>
                     <a href="/employees" class="{{ request()->is('employees') ? 'active' : '' }}">Employees</a>
                     <a href="/patients" class="{{ request()->is('patients') ? 'active' : '' }}">Patients</a>
