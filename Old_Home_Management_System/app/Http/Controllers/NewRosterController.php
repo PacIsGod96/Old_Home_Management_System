@@ -29,14 +29,10 @@ class NewRosterController extends Controller
                 $query->where('RoleName', 'Supervisor');
             })
             ->whereDoesntHave('rosterSupervisor', function($query) use ($date) {
-                $query->whereHas('roster', function($rosterQuery) use ($date) {
-                    $rosterQuery->whereDate('RosterDate', $date);
-                });
+                $query->whereDate('RosterDate', $date);
             })
             ->whereDoesntHave('rosterDoctor', function ($query) use ($date) {
-                $query->whereHas('roster', function ($rosterQuery) use ($date) {
-                    $rosterQuery->whereDate('RosterDate', $date);
-                });
+                $query->whereDate('RosterDate', $date);
             })
             ->get();
 
@@ -45,14 +41,10 @@ class NewRosterController extends Controller
                 $query->where('RoleName', 'Doctor');
             })
             ->whereDoesntHave('rosterSupervisor', function($query) use ($date) {
-                $query->whereHas('roster', function($rosterQuery) use ($date) {
-                    $rosterQuery->whereDate('RosterDate', $date);
-                });
+                $query->whereDate('RosterDate', $date);
             })
             ->whereDoesntHave('rosterDoctor', function ($query) use ($date) {
-                $query->whereHas('roster', function ($rosterQuery) use ($date) {
-                    $rosterQuery->whereDate('RosterDate', $date);
-                });
+                $query->whereDate('RosterDate', $date);
             })
             ->get();
 
@@ -208,6 +200,6 @@ class NewRosterController extends Controller
             ->whereHas('user.role', function ($query) use ($roleName) {
                 $query->where('RoleName', $roleName);
             })
-            ->excits();
+            ->exists();
     }
 }
