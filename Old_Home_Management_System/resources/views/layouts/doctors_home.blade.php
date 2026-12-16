@@ -49,6 +49,7 @@
                 <tr>
                     <th>Patient</th>
                     <th>Date</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody id="upcomingAppointmentsInfo">
@@ -165,7 +166,7 @@
                 const row = document.createElement("tr");
                 const cell = document.createElement("td");
 
-                cell.colSpan = 2;
+                cell.colSpan = 3;
                 cell.textContent = "No upcoming appointments found.";
 
                 row.appendChild(cell);
@@ -187,6 +188,52 @@
                     dateCell.textContent = record.appointment_date ?? "N/A";
 
                     row.appendChild(dateCell);
+
+                    const actionCell = document.createElement("td");
+                    const seenBtn = document.createElement("button");
+
+                    seenBtn.type = "button";
+                    seenBtn.className = "btn";
+
+                    if (record.appointment_status === "Completed") {
+                        seenBtn.textContent = "Completed";
+                        seenBtn.disabled = true;
+                    } else {
+                        seenBtn.textContent = "Mark as Seen";
+
+                        seenBtn.addEventListener("click", function() {
+                            fetch("/doctor_home/mark-as-seen", {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/x-www-form-urlencoded",
+                                    "Accept": "application/json",
+                                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                                },
+                                body: new URLSearchParams({
+                                    appointmentID: record.appointmentID
+                                })
+                            })
+                            .then(async response => {
+                                const result = await response.json();
+
+                                if (!response.ok) {
+                                    throw new Error(result.message || "Could not update appointment.");
+                                }
+
+                                return result;
+                            })
+                            .then(result => {
+                                alert(result.message);
+                                location.reload();
+                            })
+                            .catch(error => {
+                                alert(error.message);
+                            });
+                        });
+                    }
+                    actionCell.appendChild(seenBtn);
+                    row.appendChild(actionCell);
+
                     upcomingAppointmentsInfo.appendChild(row);
                 });
             }

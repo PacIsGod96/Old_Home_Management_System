@@ -17,7 +17,10 @@ class DoctorHomeController extends HomeAccessController
         $doctor = $this->requireRole(['doctor']);
         $appointments = Appointment::with('patient.user', 'prescription')
             ->where('DoctorID', $doctor->UserID)
-            ->whereDate('AppointmentDate', '<', today())
+            ->where(function ($query) {
+                $query->whereDate('AppointmentDate', '<', today())
+                      ->orWhere('AppointmentStatus', 'Completed');
+            })
             ->orderByDesc('AppointmentDate')->get();
         return response()->json($appointments->map(function ($appointment) {
             return [
@@ -40,13 +43,46 @@ class DoctorHomeController extends HomeAccessController
             ->where('DoctorID', $doctor->UserID)
             ->whereDate('AppointmentDate', '>=', today())
             ->whereDate('AppointmentDate', '<=', $validated['date'])
+            ->where('AppointmentStatus', '!=', 'Completed')
             ->orderBy('AppointmentDate')->get();
         return response()->json($appointments->map(function ($appointment) {
             return [
+                'appointmentID' => $appointment->AppointmentID,
                 'patientID' => $appointment->PatientID,
                 'patient_name' => $this->fullName($appointment->patient?->user),
-                'appointment_date' => $appointment->AppointmentDate
+                'appointment_date' => $appointment->AppointmentDate,
+                'appointment_status' => $appointment->AppointmentStatus
             ];
         }));
+    }
+
+    public function markAsSeen(Request $request)
+    {
+        $doctor = $this->requireRole(['doctor']);
+
+        $validated = $request->validate([
+            'appointmentID' => 'required|integer'
+        ]);
+
+        $appointment = Appointment::where(
+            'AppointmentID',
+            $validated['appointmentID']
+        )
+        ->where('DoctorID', $doctor->UserID)
+        ->firstOrFail();
+
+        if ($appointment->AppointmentStatus !== 'Scheduled') {
+            return response()->json([
+                'message' => 'This appointment has already been updated.'
+            ], 422);
+        }
+
+        $appointment->AppointmentStatus = 'Completed';
+        $appointment->save();
+
+        return response()->json([
+            'message' => 'Appointment successfully marked as completed!',
+            'status' => 'Completed'
+        ]);
     }
 }

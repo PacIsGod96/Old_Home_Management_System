@@ -119,6 +119,8 @@ Route::get('/doctors_home/old-appointments', [DoctorHomeController::class, 'oldA
 
 Route::get('/doctors_home/upcoming-appointments', [DoctorHomeController::class, 'upcomingAppointments']);
 
+Route::post('/doctor_home/mark-as-seen', [DoctorHomeController::class, 'markAsSeen']);
+
 // Patient of Doctor
 Route::get('/patient_of_doctor', [PatientsOfDoctorController::class, 'index']);
 
