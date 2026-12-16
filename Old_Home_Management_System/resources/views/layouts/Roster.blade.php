@@ -7,9 +7,14 @@
     <!-- Date Filter-->
     <form action="/roster" method="GET" style="display: flex; gap: 0.5rem; align-items: center;">
         <label for="filter_date" style="margin: 0;">Date:</label>
-        <input type="date" id="filter_date" name="date" value="{{ request('date', date('Y-m-d')) }}" style="width: auto;">
+        <input type="date" id="filter_date" name="date" value="{{ date }}" style="width: auto;">
         <button type="submit" class="btn">View</button>
+        
     </form>
+
+    @if(in_array(session('role'), ['Admin', 'Supervisor']) || !session()->has('role'))
+        <a href="/new_roster" class="btn" style="text-decoration: none;">New Roster Entry</a>
+    @endif
 </div>
 
 
