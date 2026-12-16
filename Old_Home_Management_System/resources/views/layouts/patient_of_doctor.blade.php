@@ -61,7 +61,7 @@
         </p>
 
         <button type="button" class="btn" id="okBtn" disabled>Ok</button>
-        <a href="/doctor_home" class="btn-outline">Cancel</a>
+        <a href="/doctor_home" class="btn">Cancel</a>
     </form>
 </div>
 
