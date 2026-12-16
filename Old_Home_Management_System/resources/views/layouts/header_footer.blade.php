@@ -12,12 +12,23 @@
     <nav class="navbar">
         <a href="/" class="nav-brand">Old Home Care</a>
 
-        <div class="nav-links">
+        
+        <button type="button" class="menu-btn" onclick="document.getElementById('navDrawer').classList.toggle('open')">
+            &#9776;
+        </button>
+
+        
+        <div class="nav-drawer" id="navDrawer">
+            <button type="button" class="close-btn" onclick="document.getElementById('navDrawer').classList.remove('open')">
+                &times;
+            </button>
+
             @if(!session()->has('user_id'))
                 <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">Home</a>
                 <a href="/login" class="{{ request()->is('login') ? 'active' : '' }}">Login</a>
                 <a href="/register" class="{{ request()->is('register') ? 'active' : '' }}">Register</a>
             @else
+                <span class="user-badge">{{ session('role') }}</span>
                 <a href="/roster" class="{{ request()->is('roster') ? 'active' : '' }}">Roster</a>
 
                 @if(in_array(session('role'), ['Admin', 'Supervisor']))
@@ -52,8 +63,7 @@
                 @if(session('role') === 'Family Member')
                     <a href="/familymember_home" class="{{ request()->is('familymember_home') ? 'active' : '' }}">Family Portal</a>
                 @endif
-
-                <span class="user-badge">{{ session('role') }}</span>
+                <a href="/" class="{{ request()->is('home') ? 'active' : '' }}">Home</a>
                 <a href="/logout" class="btn-outline">Logout</a>
             @endif
         </div>
@@ -65,10 +75,8 @@
 </main>
 
 <footer class="site-footer">
-    <div class="footer-content">
-        <span><strong>Old Home Care</strong> &mdash; Senior Living &amp; Medical Management</span>
-        <span>&copy; 2026 Old Home Management System</span>
-    </div>
+    <span>Old Home Care &mdash; Senior Living &amp; Medical Management</span>
+    <span>&copy; 2026 Old Home Management System</span>
 </footer>
 </body>
 </html>
