@@ -55,5 +55,16 @@ class DoctorsAppointmentController extends Controller
                 'message' => 'The selected employee is not a doctor.'
             ], 422);
         }
+
+        Appointment::create([
+            'PatientID' => $validated['PatientID'],
+            'DoctorID' => $validated['DoctorID'],
+            'AppointmentDate' => $validated['AppointmentDate'],
+            'AppointmentStatus' => 'Scheduled'
+        ]);
+
+        return response()->json([
+            'message' => 'Appointment successfully created!'
+        ]);
     }
 }
