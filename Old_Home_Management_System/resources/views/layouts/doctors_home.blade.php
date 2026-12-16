@@ -7,6 +7,7 @@
     <h2>Doctor's Home</h2>
 
     <table id="oldAppointmentsTable">
+        <h2>Old Appointments</h2>
         <thead>
             <tr>
                 <th>Name</th>
@@ -32,7 +33,7 @@
         </tbody>
     </table>
 
-    <h3>Appointments</h3>
+    <h2>Upcoming Appointments</h2>
 
     <form action="/doctor_home" method="GET" id="doctorHomeForm">
         <div class="form-group">
