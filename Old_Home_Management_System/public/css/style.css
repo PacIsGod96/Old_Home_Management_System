@@ -21,6 +21,9 @@ body {
     background-color: var(--bg-main);
     color: var(--text-main);
     line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Navbar */
@@ -31,8 +34,6 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -46,49 +47,90 @@ body {
     letter-spacing: 0.3px;
 }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-}
-
-.nav-links a {
-    color: var(--text-main);
-    text-decoration: none;
-    font-size: 0.92rem;
-    padding-bottom: 0.2rem;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-}
-
 .user-badge {
     background-color: var(--bg-main);
     border: 1px solid var(--border);
     color: var(--accent);
-    padding: 0.2rem 0.65rem;
+    padding: 0.25rem 0.65rem;
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
+    text-align: center;
 }
 
-.nav-links a.btn-outline {
-    border: 1px solid var(--accent);
+/* Three-line button */
+.menu-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.menu-btn:hover {
     color: var(--accent);
-    padding: 0.35rem 0.85rem;
+    border-color: var(--accent);
+}
+
+/* Slide-in menu from the right */
+.nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 100vh;
+    background-color: var(--bg-card);
+    border-left: 1px solid var(--border);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.nav-drawer.open {
+    transform: translateX(0);
+}
+
+.close-btn {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.nav-drawer a {
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 0.4rem 0.5rem;
     border-radius: 4px;
 }
 
-.nav-links a.btn-outline:hover {
+.nav-drawer a:hover,
+.nav-drawer a.active {
+    color: var(--accent);
+    background-color: var(--bg-main);
+}
+
+.nav-drawer a.btn-outline {
+    margin-top: 0.5rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-align: center;
+}
+
+.nav-drawer a.btn-outline:hover {
     background-color: var(--accent);
     color: #1c1917;
 }
+
 /* Layout Container & Cards */
 .container {
     width: 100%;
@@ -111,6 +153,81 @@ h2 {
     color: var(--accent);
 }
 
+/* home page */
+.hero-card {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.hero-card h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+}
+
+.hero-card p {
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 1.75rem auto;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-actions .btn {
+    margin-top: 0;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn.btn-secondary:hover {
+    background-color: var(--accent);
+    color: #1c1917;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.feature-card {
+    margin-bottom: 0;
+}
+
+.feature-card h3 {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
 /* Footer */
 .site-footer {
     background-color: var(--bg-card);
@@ -119,17 +236,13 @@ h2 {
     color: var(--text-muted);
     font-size: 0.85rem;
     margin-top: auto;
-}
-
-.footer-content {
-    max-width: 1050px;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.5rem;
 }
+
 /* Forms (Login, Register, Prescriptions, Roster) */
 .form-group {
     margin-bottom: 1rem;
@@ -227,6 +340,7 @@ input[type="checkbox"] {
 .roster-grid .form-group {
     margin-bottom: 0;
 }
+
 /*Registration Approval, employees */
 #registrationApprovalTable, #employeesInfoTable input[type="checkbox"] {
     width: auto;
@@ -237,4 +351,3 @@ input[type="checkbox"] {
 #registrationApprovalTable, #employeesInfoTable input[type="text"] {
     width: 100%;
 }
-
