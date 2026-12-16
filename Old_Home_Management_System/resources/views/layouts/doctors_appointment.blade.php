@@ -165,15 +165,29 @@
                 DoctorID: doctor
             })
         })
-        .then(response => {
+        .then(async response => {
+            const result = await response.json();
+
             if (!response.ok) {
-                throw new Error("Could not create appoitment");
+                throw new Error(result.message || "Could not create appointment");
             }
 
-            return response.json();
+            return result;
         })
         .then(result => {
-            alert("Appointment successfully created!");
+            alert(result.message);
+
+            patientID.value = "";
+            patientName.value = "";
+
+            appointmentDate.value = "";
+
+            doctorsDropdown.innerHTML = '<option value="">Select a Doctor</option>';
+
+            dateDiv.style.display = "none";
+            doctorsDiv.style.display = "none";
+
+            document.getElementById("bookAppointment").style.display = "none";
         })
         .catch(error => {
             alert(error.message);

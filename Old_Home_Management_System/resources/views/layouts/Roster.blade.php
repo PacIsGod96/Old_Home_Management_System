@@ -15,54 +15,51 @@
 
 <div class="card">
     <h2>Daily Staff Roster</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Supervisor</th>
-                <th>Doctor</th>
-                <th>Caregiver 1</th>
-                <th>Caregiver 2</th>
-                <th>Caregiver 3</th>
-                <th>Caregiver 4</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- @forelse($roster ?? [] as $entry) -->
+    @if($roster)
+        <table>
+            <thead>
                 <tr>
-                    <td rowspan="2">RosterDate</td>
-                    <td rowspan="2">Supervisor</td>
-                    <td rowspan="2">Doctor</td>
-                    <td>Caregiver 1</td>
-                    <td>Caregiver 2</td>
-                    <td>Caregiver 3</td>
-                    <td>Caregiver 4</td>
+                    <th>Date</th>
+                    <th>Supervisor</th>
+                    <th>Doctor</th>
+                    <th>Caregiver 1</th>
+                    <th>Caregiver 2</th>
+                    <th>Caregiver 3</th>
+                    <th>Caregiver 4</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2">{{ $roster->RosterDate }}</td>
+                    <td rowspan="2">
+                        {{ $supervisor?->user?->FirstName ?? 'Not found' }}
+                        {{ $supervisor?->user?->LastName ?? '' }}
+                    </td>
+                    <td rowspan="2">
+                        {{ $doctor?->user?->FirstName ?? 'Not found' }}
+                        {{ $doctor?->user?->LastName ?? '' }}
+                    </td>
+                    @for($i = 0; $i < 4; $i++)
+                        @php
+                            $caregiver = $caregivers->get($i);
+                        @endphp
+                        <td>
+                            {{ $caregiver?->employee?->user?->FirstName ?? 'Not assigned' }}
+                            {{ $caregiver?->employee?->user?->LastName ?? '' }}
+                        </td>
+                    @endfor
                 </tr>
                 <tr style="background-color: rgba(255, 255, 255, 0.03); font-size: 0.85rem; color: var(--text-muted);">
-                    <td>Group: 'Group A'</td>
-                    <td>Group: 'Group B'</td>
-                    <td>Group: 'Group C'</td>
-                    <td>Group: 'Group D'</td>
+                    @for($i = 0; $i < 4; $i++)
+                        <td>
+                            Group: {{ $caregivers->get($i)?->PatientGroup ?? 'N/A' }}
+                        </td>
+                    @endfor
                 </tr>
-            <!-- @empty -->
-                <!-- Sample preview-->
-                <tr>
-                    <td rowspan="2">{{ date('Y-m-d') }}</td>
-                    <td rowspan="2">Sample Supervisor</td>
-                    <td rowspan="2">Dr. Sample</td>
-                    <td>Caregiver A</td>
-                    <td>Caregiver B</td>
-                    <td>Caregiver C</td>
-                    <td>Caregiver D</td>
-                </tr>
-                <tr style="background-color: rgba(255, 255, 255, 0.03); font-size: 0.85rem; color: var(--text-muted);">
-                    <td>Group A</td>
-                    <td>Group B</td>
-                    <td>Group C</td>
-                    <td>Group D</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    @else
+        <p>No roster has been created for {{ $date }}.</p>
+    @endif
 </div>
 @endsection

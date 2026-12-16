@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PatientMediation extends Model
 {
-    protected $table = 'patient_medications';
+    protected $table = 'patient_mediations';
 
     protected $primaryKey = 'MedicationID';
 
