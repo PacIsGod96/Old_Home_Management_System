@@ -17,7 +17,8 @@ use App\Http\Controllers\CaregiverController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\EmployeeController;
-
+use App\Http\Controllers\RosterController;
+use App\Models\Roster;
 
 Route::get('/', function () {
     return view('home');
@@ -38,11 +39,10 @@ Route::get('/additional_patient_info', [AdditionalPatientInfoController::class, 
 
 // Caregiver
 Route::get('/caregiver', [CaregiverController::class, 'index']);
+Route::post('/caregiver/logs', [CaregiverController::class, 'store']);
 
 // Roster
-Route::get('/roster', function () {
-    return view('layouts.Roster');
-});
+Route::get('/roster', [RosterController::class, 'index']);
 
 //Doctors Appointment
 Route::get('/doctors_appointment', [DoctorsAppointmentController::class, 'index']);

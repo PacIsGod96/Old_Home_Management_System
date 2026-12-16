@@ -81,7 +81,7 @@ class AdminsReportController extends Controller
             $doctorNames = $patientAppointments
                 ->map(function ($appointment) {
                     if ($appointment->employee && $appointment->employee->user) {
-                        return $appointment->employee->user->FistName . ' ' .
+                        return $appointment->employee->user->FirstName . ' ' .
                                $appointment->employee->user->LastName;
                     }
 

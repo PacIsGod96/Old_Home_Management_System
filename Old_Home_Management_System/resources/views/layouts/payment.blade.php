@@ -107,12 +107,14 @@
                 patientID: id
             })
         })
-        .then(response => {
+        .then(async response => {
+            const result = await response.json();
+
             if (!response.ok) {
-                throw new Error("Could not update patient bills.");
+                throw new Error(result.message || "Could not update patient bills.");
             }
 
-            return response.json();
+            return result;
         })
         .then(result => {
             const charges = Number(result.new_charges);

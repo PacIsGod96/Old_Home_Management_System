@@ -46,7 +46,7 @@
                 @endif
 
                 @if(session('role') === 'Patient')
-                    <a href="/patients" class="{{ request()->is('patients') ? 'active' : '' }}">My Home</a>
+                    <a href="/PatientsHome" class="{{ request()->is('PatientsHome') ? 'active' : '' }}">My Home</a>
                 @endif
 
                 @if(session('role') === 'Family Member')
