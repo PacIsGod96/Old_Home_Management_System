@@ -351,3 +351,58 @@ input[type="checkbox"] {
 #registrationApprovalTable, #employeesInfoTable input[type="text"] {
     width: 100%;
 }
+
+
+   /* Global Responsive Fixes */
+   
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.card {
+    max-width: 100%;
+    overflow-x: auto; 
+}
+
+table {
+    min-width: 600px; 
+}
+
+
+.container > div[style*="display: flex"] {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .container {
+        margin: 1.25rem auto;
+        padding: 0 0.75rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .roster-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #patientID_name {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .site-footer {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+    }
+}
